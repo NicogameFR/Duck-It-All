@@ -44,3 +44,6 @@ TagManager:
   - name: Characters
     uniqueID: 503350593
     locked: 0
+  - name: Background
+    uniqueID: 3801277125
+    locked: 0
