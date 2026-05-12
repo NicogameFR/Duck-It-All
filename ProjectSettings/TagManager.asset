@@ -11,10 +11,10 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Walls
+  - Machines
+  - InteractionZone
   - 
   - 
   - 
@@ -38,12 +38,21 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3801277125
+    locked: 0
+  - name: Ground
+    uniqueID: 361137355
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
   - name: Characters
     uniqueID: 503350593
     locked: 0
-  - name: Background
-    uniqueID: 3801277125
+  - name: Foreground
+    uniqueID: 2750520645
+    locked: 0
+  - name: UI
+    uniqueID: 625273919
     locked: 0
