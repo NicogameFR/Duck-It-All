@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraZoom : MonoBehaviour
 {
-    [SerializeField] private float zoomSpeed = 10f;
+    [SerializeField] private float zoomSpeed = 1f;
     [SerializeField] private float minSize = 2f;
     [SerializeField] private float maxSize = 10f;
 
