@@ -97,7 +97,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: duck_0
+      name: Duck_0
       rect:
         serializedVersion: 2
         x: 0
@@ -111,14 +111,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c2b8ff2a9626dce408c00df26435bac3
-      internalID: 185748187
+      spriteID: 42dedbc18f88a1847a064730a0af4d4d
+      internalID: -856164779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_1
+      name: Duck_1
       rect:
         serializedVersion: 2
         x: 16
@@ -132,14 +132,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c663da0dae971bd4ab797b6f46c1406f
-      internalID: 1879409328
+      spriteID: 4ce084a178309f345a88751716234885
+      internalID: 1045433643
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_2
+      name: Duck_2
       rect:
         serializedVersion: 2
         x: 32
@@ -153,14 +153,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 92489548558e563488dd8701fdb8f6d2
-      internalID: -1678095497
+      spriteID: 08470fff9017e10419fa00ae69525331
+      internalID: 2140252162
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_3
+      name: Duck_3
       rect:
         serializedVersion: 2
         x: 48
@@ -174,14 +174,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cca669074e113c141b03acdc1097e88f
-      internalID: 1212776532
+      spriteID: d4cdd5f4614a3d44787682acc0a3841d
+      internalID: -608865816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_4
+      name: Duck_4
       rect:
         serializedVersion: 2
         x: 0
@@ -195,14 +195,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1cd7e152dcd1e244e8ddf462eabdc42f
-      internalID: -8214504
+      spriteID: 525ad0052f87b63489596701e8941b7e
+      internalID: 1721048493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_5
+      name: Duck_5
       rect:
         serializedVersion: 2
         x: 16
@@ -216,14 +216,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd28fc977f5c9bf4dac03c83335034f6
-      internalID: 1335883705
+      spriteID: 0ec985e61000b8742bd068cedc16e2e8
+      internalID: -1377663970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_6
+      name: Duck_6
       rect:
         serializedVersion: 2
         x: 32
@@ -237,14 +237,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c501ce286c8db7f439061bcaab5c53ac
-      internalID: 1706924551
+      spriteID: 4cc56c81870ac7e43ab761fd38ccae86
+      internalID: -432413776
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_7
+      name: Duck_7
       rect:
         serializedVersion: 2
         x: 48
@@ -258,14 +258,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85ab94a2310b9444c82e90f1fb6df37b
-      internalID: 395512888
+      spriteID: 6f55a1f6a2d5bc144a318718b3643db5
+      internalID: -386237605
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_8
+      name: Duck_8
       rect:
         serializedVersion: 2
         x: 0
@@ -279,14 +279,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9ad9bdd174a76e54ea112fcca483242b
-      internalID: 1196380670
+      spriteID: ba032aa29f8c46e45b5301fee7a8177d
+      internalID: 455701649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_9
+      name: Duck_9
       rect:
         serializedVersion: 2
         x: 16
@@ -300,14 +300,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5fc861f77fe553d498e360018e991fe3
-      internalID: 138685811
+      spriteID: d227a4498356879408b6b999c144a029
+      internalID: 839691909
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_10
+      name: Duck_10
       rect:
         serializedVersion: 2
         x: 32
@@ -321,14 +321,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bf00dd969991e7341ae87592372d9c2d
-      internalID: 1658722928
+      spriteID: 0d37b3122bfd48e488f465400cb0aef0
+      internalID: 189594954
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_11
+      name: Duck_11
       rect:
         serializedVersion: 2
         x: 48
@@ -342,14 +342,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2521819e2b17c2c44a2678125f1b4c3f
-      internalID: -678606439
+      spriteID: dc64a82642352f64f9531cb500088890
+      internalID: -1107888386
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_12
+      name: Duck_12
       rect:
         serializedVersion: 2
         x: 0
@@ -363,14 +363,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ba1222e38071f545adbda18b9849f88
-      internalID: 579947128
+      spriteID: 95ac973d928f9db47a14ebefabed3463
+      internalID: 1465637861
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_13
+      name: Duck_13
       rect:
         serializedVersion: 2
         x: 16
@@ -384,14 +384,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d9896639c24bc2349b00b01e77e984af
-      internalID: -1623023297
+      spriteID: 82ae2246eadc5ba419f2a9871f4432a3
+      internalID: 2125473922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_14
+      name: Duck_14
       rect:
         serializedVersion: 2
         x: 32
@@ -405,14 +405,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cda4c59cef2d824ca1c9dc98e7f6786
-      internalID: 266761363
+      spriteID: 908c11c78ef34224498c6151b5ec1ae7
+      internalID: 1868241234
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_15
+      name: Duck_15
       rect:
         serializedVersion: 2
         x: 48
@@ -426,14 +426,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec35d6bcbc4cf8b46943d6ae4399511d
-      internalID: 1493083639
+      spriteID: d31906022017bda489b821d40afc212b
+      internalID: 433477179
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_16
+      name: Duck_16
       rect:
         serializedVersion: 2
         x: 0
@@ -447,14 +447,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e011d2cc53b9624b8c47a0b606c7185
-      internalID: 128652408
+      spriteID: 211e64e6e680a31418698f7b7ed4f5b2
+      internalID: -739005994
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_17
+      name: Duck_17
       rect:
         serializedVersion: 2
         x: 16
@@ -468,14 +468,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baf55c7c905f0aa4e97fc96f6c273d5b
-      internalID: 1746827126
+      spriteID: b62026f1fdc82ce45aee989a46a761e6
+      internalID: 1165522741
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_18
+      name: Duck_18
       rect:
         serializedVersion: 2
         x: 32
@@ -489,14 +489,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85281b1fa5594e44993527547a0bc772
-      internalID: -215596320
+      spriteID: 4a0d976f17cfb0c48831d48c449a2a25
+      internalID: 1219072017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_19
+      name: Duck_19
       rect:
         serializedVersion: 2
         x: 48
@@ -510,14 +510,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2cc3959122aa1394389184593c41f731
-      internalID: -1744497636
+      spriteID: 3a048e75461827643b97c09aa32934e7
+      internalID: 541834718
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_20
+      name: Duck_20
       rect:
         serializedVersion: 2
         x: 0
@@ -531,14 +531,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5b56b56fde25774bb630ef02f2e4154
-      internalID: -181281704
+      spriteID: f3dee844f84915e41b18725680515d20
+      internalID: 1840409105
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_21
+      name: Duck_21
       rect:
         serializedVersion: 2
         x: 16
@@ -552,14 +552,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 12215e82fb224644cbf6365b423b82fb
-      internalID: 1083199226
+      spriteID: 3fb5ef64b9dd0d945b7533c71aded651
+      internalID: -1600884876
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_22
+      name: Duck_22
       rect:
         serializedVersion: 2
         x: 32
@@ -573,14 +573,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a3edf1d415b009f469a40cd472a9f10c
-      internalID: -163240518
+      spriteID: 7deec2a7de332e049ac28906bd7511af
+      internalID: 573055328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_23
+      name: Duck_23
       rect:
         serializedVersion: 2
         x: 48
@@ -594,14 +594,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4238455625daf9b408970565bc557fe6
-      internalID: -781705667
+      spriteID: dbc3cf293cd75be4ca3686cc1efff9b4
+      internalID: 233664583
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_24
+      name: Duck_24
       rect:
         serializedVersion: 2
         x: 0
@@ -615,14 +615,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6b9060eb381a554eb3bf9fe397ab733
-      internalID: 212090785
+      spriteID: 6f9982a1adcfba940ab0bf4f576043b3
+      internalID: -1199351023
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_25
+      name: Duck_25
       rect:
         serializedVersion: 2
         x: 16
@@ -636,14 +636,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 03580401c1a1b714fa8b452aef79de43
-      internalID: 2118239433
+      spriteID: 016e277f01ff62f4b9c7e9fc336b7cc6
+      internalID: -1257414356
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_26
+      name: Duck_26
       rect:
         serializedVersion: 2
         x: 32
@@ -657,14 +657,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 80208d0cdfcafe246bbb17f42d952b0b
-      internalID: -1659013847
+      spriteID: 04164189e5bbe2545bde431f553fe615
+      internalID: 1781828674
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_27
+      name: Duck_27
       rect:
         serializedVersion: 2
         x: 48
@@ -678,14 +678,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da6e21d13d964ce4aa55a22f2d3ef05a
-      internalID: 1711835594
+      spriteID: c943cbcc5553e6e4abf2aca3409513f5
+      internalID: 2141038935
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_28
+      name: Duck_28
       rect:
         serializedVersion: 2
         x: 0
@@ -699,14 +699,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4ffa0f9475329fe4194204e600834f7e
-      internalID: -1123412786
+      spriteID: d56d7756ee8e0ad4292c14737679d32b
+      internalID: 1467387970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_29
+      name: Duck_29
       rect:
         serializedVersion: 2
         x: 16
@@ -720,14 +720,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e6a2ca021f58bec45a0ce76183a77c7c
-      internalID: 1142638782
+      spriteID: 4c700bcd081c6764cab29928e9d5f013
+      internalID: -1084892874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_30
+      name: Duck_30
       rect:
         serializedVersion: 2
         x: 32
@@ -741,14 +741,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0093fd0ac14a0644587e02b0a4a87d66
-      internalID: -1168214497
+      spriteID: 8d4415697b0e29c44a589234035d39d6
+      internalID: -1129943989
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_31
+      name: Duck_31
       rect:
         serializedVersion: 2
         x: 48
@@ -762,14 +762,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 05576e9bf2f5fbd4f813c555f171ee9c
-      internalID: -166070253
+      spriteID: ba32d519278d4cb43b8acce6deadda4c
+      internalID: -1888502545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_32
+      name: Duck_32
       rect:
         serializedVersion: 2
         x: 0
@@ -783,14 +783,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 585cf75b93218de4abdf86a68a6ff88f
-      internalID: -609466478
+      spriteID: c0d18f001199d1745820ae9a44d593e1
+      internalID: 760254328
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_33
+      name: Duck_33
       rect:
         serializedVersion: 2
         x: 16
@@ -804,14 +804,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7695528a15f7ca4d9f625dad50ef2e9
-      internalID: -698399156
+      spriteID: fa57b455a71e6e148af0509658861458
+      internalID: -1813250676
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_34
+      name: Duck_34
       rect:
         serializedVersion: 2
         x: 32
@@ -825,14 +825,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 695866958e347bb43a59022d0e00cd9d
-      internalID: 438974937
+      spriteID: a3d26c6174c0e7d4685cd8380439100f
+      internalID: 1296373515
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_35
+      name: Duck_35
       rect:
         serializedVersion: 2
         x: 48
@@ -846,14 +846,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9724d84fee785c64a8981ecf5057af18
-      internalID: 1674078596
+      spriteID: 9979543d889f1e04884069bf281d6716
+      internalID: -1613611537
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_36
+      name: Duck_36
       rect:
         serializedVersion: 2
         x: 0
@@ -867,14 +867,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 288850c78e47e824092fe89102ef118f
-      internalID: 782306482
+      spriteID: 4442e66b99ecd5441ad987a43b817db1
+      internalID: 1704969659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_37
+      name: Duck_37
       rect:
         serializedVersion: 2
         x: 16
@@ -888,14 +888,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 87ba910139f2cab42a3135527d9427a9
-      internalID: 1586596382
+      spriteID: 14a993fac6bf6604890215df2936df1e
+      internalID: -930132061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_38
+      name: Duck_38
       rect:
         serializedVersion: 2
         x: 32
@@ -909,14 +909,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f5de533a7a1906143a7b4f1be231ad2d
-      internalID: -616191051
+      spriteID: a557cbdbe29d668448e6c6a0791aefad
+      internalID: -1777250305
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_39
+      name: Duck_39
       rect:
         serializedVersion: 2
         x: 48
@@ -930,14 +930,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e40eb3285aca844fb84579d06ca34d6
-      internalID: -1402264618
+      spriteID: dd2ba79a562f7594f852b3143e421637
+      internalID: 112650788
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_40
+      name: Duck_40
       rect:
         serializedVersion: 2
         x: 0
@@ -951,14 +951,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dcd9c89a649a31d40b66c7cecf1f6ede
-      internalID: 1163414219
+      spriteID: 8b539981b608a97409f847c022e70689
+      internalID: 140307833
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_41
+      name: Duck_41
       rect:
         serializedVersion: 2
         x: 16
@@ -972,14 +972,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3aa44c80afff6b4fb2ba6376ae91680
-      internalID: 1768253876
+      spriteID: 2014db16f857b6d49bda0adfcdbacee6
+      internalID: 1487867476
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_42
+      name: Duck_42
       rect:
         serializedVersion: 2
         x: 32
@@ -993,14 +993,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e8d8f64eacd1af741a4cadd6994000c6
-      internalID: 633560976
+      spriteID: bb90adf37b9923d489008afe900219f7
+      internalID: 1647834233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_43
+      name: Duck_43
       rect:
         serializedVersion: 2
         x: 48
@@ -1014,14 +1014,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73e8abc20e9afac4c86b3e610fffce7f
-      internalID: 535794231
+      spriteID: d8e313a963616434189a0fd24ae78d49
+      internalID: -175355314
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_44
+      name: Duck_44
       rect:
         serializedVersion: 2
         x: 0
@@ -1035,14 +1035,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7cae0ff187ae3b34680ad0bbd29ef4b5
-      internalID: -2109207264
+      spriteID: 84813072234b3c24ba078ce2b27e2bae
+      internalID: -427512946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_45
+      name: Duck_45
       rect:
         serializedVersion: 2
         x: 16
@@ -1056,14 +1056,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 383dd4dabccc5d64db9fbb3ccae33355
-      internalID: 1140361313
+      spriteID: 6547f2aa3c6efa949af4f99ea5876d00
+      internalID: 1506680778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_46
+      name: Duck_46
       rect:
         serializedVersion: 2
         x: 32
@@ -1077,14 +1077,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6ed8d149d176f71489ae19c7a7c75abf
-      internalID: 997518393
+      spriteID: 9d2e1e681c7e80d4d8a886bf5c75b8b0
+      internalID: 71536096
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_47
+      name: Duck_47
       rect:
         serializedVersion: 2
         x: 48
@@ -1098,14 +1098,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d31ba184bda04ec4ba9c38c1ce07018c
-      internalID: -761313455
+      spriteID: 2c9cb034bcc4c534c9422fe63ab212b5
+      internalID: 706047470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_48
+      name: Duck_48
       rect:
         serializedVersion: 2
         x: 0
@@ -1119,14 +1119,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d0cbb1f641c264544a93d9823d86e53e
-      internalID: 1017523530
+      spriteID: 2205aba4251fbfd418f682f1568530ec
+      internalID: -455302064
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_49
+      name: Duck_49
       rect:
         serializedVersion: 2
         x: 16
@@ -1140,14 +1140,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 046bb8abad69bc64faec303fc09e1abc
-      internalID: -694737451
+      spriteID: 8d6862df39ec3d44b80a48a237ca2a99
+      internalID: -1046244761
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_50
+      name: Duck_50
       rect:
         serializedVersion: 2
         x: 32
@@ -1161,14 +1161,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 73ba980375285474ca572dc61fc48094
-      internalID: 430803249
+      spriteID: 2e8e4890e8d49d340b0f746d9552aff7
+      internalID: -69162851
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_51
+      name: Duck_51
       rect:
         serializedVersion: 2
         x: 48
@@ -1182,14 +1182,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8bca6ddad2a57b844b08a5b047d00d24
-      internalID: 965660917
+      spriteID: 8432401747d8d8c43bdf1ba4371f3678
+      internalID: -984778016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_52
+      name: Duck_52
       rect:
         serializedVersion: 2
         x: 0
@@ -1203,14 +1203,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8778448b98a5cb8449707e42501f7087
-      internalID: 198865968
+      spriteID: 721f44cb890f63740853adf5ccf15d1b
+      internalID: 2109255319
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_53
+      name: Duck_53
       rect:
         serializedVersion: 2
         x: 16
@@ -1224,14 +1224,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a0f3065cddfed9045be250fb2f0221eb
-      internalID: -349237668
+      spriteID: ce326f866b1b0ae49ac740c579fffb71
+      internalID: -582232200
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_54
+      name: Duck_54
       rect:
         serializedVersion: 2
         x: 32
@@ -1245,14 +1245,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da32d014a0742e94f8b6295dcb4af27d
-      internalID: 562038260
+      spriteID: 5207c2286372fa04aa0847bda544ec90
+      internalID: -1368656745
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: duck_55
+      name: Duck_55
       rect:
         serializedVersion: 2
         x: 48
@@ -1266,8 +1266,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc1357b6b159867499159768a709fe03
-      internalID: 31463648
+      spriteID: f5d41be2651cf2b4dbb4fcef49167615
+      internalID: 865095384
       vertices: []
       indices: 
       edges: []
@@ -1283,62 +1283,62 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      duck_0: 185748187
-      duck_1: 1879409328
-      duck_10: 1658722928
-      duck_11: -678606439
-      duck_12: 579947128
-      duck_13: -1623023297
-      duck_14: 266761363
-      duck_15: 1493083639
-      duck_16: 128652408
-      duck_17: 1746827126
-      duck_18: -215596320
-      duck_19: -1744497636
-      duck_2: -1678095497
-      duck_20: -181281704
-      duck_21: 1083199226
-      duck_22: -163240518
-      duck_23: -781705667
-      duck_24: 212090785
-      duck_25: 2118239433
-      duck_26: -1659013847
-      duck_27: 1711835594
-      duck_28: -1123412786
-      duck_29: 1142638782
-      duck_3: 1212776532
-      duck_30: -1168214497
-      duck_31: -166070253
-      duck_32: -609466478
-      duck_33: -698399156
-      duck_34: 438974937
-      duck_35: 1674078596
-      duck_36: 782306482
-      duck_37: 1586596382
-      duck_38: -616191051
-      duck_39: -1402264618
-      duck_4: -8214504
-      duck_40: 1163414219
-      duck_41: 1768253876
-      duck_42: 633560976
-      duck_43: 535794231
-      duck_44: -2109207264
-      duck_45: 1140361313
-      duck_46: 997518393
-      duck_47: -761313455
-      duck_48: 1017523530
-      duck_49: -694737451
-      duck_5: 1335883705
-      duck_50: 430803249
-      duck_51: 965660917
-      duck_52: 198865968
-      duck_53: -349237668
-      duck_54: 562038260
-      duck_55: 31463648
-      duck_6: 1706924551
-      duck_7: 395512888
-      duck_8: 1196380670
-      duck_9: 138685811
+      Duck_0: -856164779
+      Duck_1: 1045433643
+      Duck_10: 189594954
+      Duck_11: -1107888386
+      Duck_12: 1465637861
+      Duck_13: 2125473922
+      Duck_14: 1868241234
+      Duck_15: 433477179
+      Duck_16: -739005994
+      Duck_17: 1165522741
+      Duck_18: 1219072017
+      Duck_19: 541834718
+      Duck_2: 2140252162
+      Duck_20: 1840409105
+      Duck_21: -1600884876
+      Duck_22: 573055328
+      Duck_23: 233664583
+      Duck_24: -1199351023
+      Duck_25: -1257414356
+      Duck_26: 1781828674
+      Duck_27: 2141038935
+      Duck_28: 1467387970
+      Duck_29: -1084892874
+      Duck_3: -608865816
+      Duck_30: -1129943989
+      Duck_31: -1888502545
+      Duck_32: 760254328
+      Duck_33: -1813250676
+      Duck_34: 1296373515
+      Duck_35: -1613611537
+      Duck_36: 1704969659
+      Duck_37: -930132061
+      Duck_38: -1777250305
+      Duck_39: 112650788
+      Duck_4: 1721048493
+      Duck_40: 140307833
+      Duck_41: 1487867476
+      Duck_42: 1647834233
+      Duck_43: -175355314
+      Duck_44: -427512946
+      Duck_45: 1506680778
+      Duck_46: 71536096
+      Duck_47: 706047470
+      Duck_48: -455302064
+      Duck_49: -1046244761
+      Duck_5: -1377663970
+      Duck_50: -69162851
+      Duck_51: -984778016
+      Duck_52: 2109255319
+      Duck_53: -582232200
+      Duck_54: -1368656745
+      Duck_55: 865095384
+      Duck_6: -432413776
+      Duck_7: -386237605
+      Duck_8: 455701649
+      Duck_9: 839691909
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
