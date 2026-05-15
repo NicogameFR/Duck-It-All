@@ -45,9 +45,8 @@ public class UpgradeMenuUI : MonoBehaviour
         long clickCost = machine.GetClickUpgradeCost();
         long autoCost = machine.GetAutoUpgradeCost();
 
-       clickUpgradeText.text = $"Upgrade Clic ({clickCost} ducks)\n+{machine.DucksPerClick} par clic actuel";
-       autoUpgradeText.text = $"Upgrade Auto ({autoCost} ducks)\n{machine.AutoDucksPerSecond}/sec actuel";
-
+        clickUpgradeText.text = $"Clic +{machine.DucksPerClick} — {clickCost} ducks";
+        autoUpgradeText.text = $"Auto {machine.AutoDucksPerSecond}/s — {autoCost} ducks";
         // Grise les boutons si on ne peut pas se les payer
         clickUpgradeButton.interactable = DuckCounter.Instance.CanAfford(clickCost);
         autoUpgradeButton.interactable = DuckCounter.Instance.CanAfford(autoCost);
