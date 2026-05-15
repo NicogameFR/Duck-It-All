@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e66c6366d904e98bc83428217d4fd7, type: 3}
+  m_Name: ProximityDetector
+  m_EditorClassIdentifier: 
+  _data:
+    _json: '{"graph":{"variables":{"Kind":"Flow","collection":{"$content":[],"$version":"A"},"$version":"A"},"controlInputDefinitions":[],"controlOutputDefinitions":[],"valueInputDefinitions":[],"valueOutputDefinitions":[],"title":"Proximity
+      detector","summary":"d\u00e9tecte si le player est \u00e0 proximit\u00e9 de
+      la machine\n","pan":{"x":0.0,"y":-303.752},"zoom":1.0,"elements":[{"coroutine":false,"defaultValues":{"target":null},"position":{"x":-463.0,"y":-514.0},"guid":"0a37201e-df78-4222-b8f1-4cf333150120","$version":"A","$type":"Unity.VisualScripting.OnTriggerEnter2D","$id":"9"},{"coroutine":false,"defaultValues":{"target":null},"position":{"x":-458.0,"y":-290.0},"guid":"8a6d866d-6843-4348-b857-cd8df18d727c","$version":"A","$type":"Unity.VisualScripting.OnTriggerExit2D","$id":"11"},{"kind":"Object","defaultValues":{"name":{"$content":"isPlayerNear","$type":"System.String"},"object":null},"position":{"x":-96.0,"y":-586.0},"guid":"bebbe8b9-7815-4109-a90b-0856973002f9","$version":"A","$type":"Unity.VisualScripting.SetVariable","$id":"13"},{"kind":"Flow","defaultValues":{"name":{"$content":"isPlayerNear","$type":"System.String"}},"position":{"x":-116.0,"y":-369.0},"guid":"f46ec7f9-55fc-4f6a-80a7-bd674349891d","$version":"A","$type":"Unity.VisualScripting.SetVariable","$id":"15"},{"chainable":false,"parameterNames":["message"],"member":{"name":"Log","parameterTypes":["System.Object"],"targetType":"UnityEngine.Debug","targetTypeName":"UnityEngine.Debug","$version":"A"},"defaultValues":{},"position":{"x":230.0,"y":-648.0},"guid":"930c8d0e-1023-49d6-a79b-2b7450d34bc9","$version":"A","$type":"Unity.VisualScripting.InvokeMember","$id":"17"},{"sourceUnit":{"$ref":"11"},"sourceKey":"trigger","destinationUnit":{"$ref":"15"},"destinationKey":"assign","guid":"1bd2cfc3-bf3e-4014-a9db-efb3b6025e02","$type":"Unity.VisualScripting.ControlConnection"},{"sourceUnit":{"$ref":"13"},"sourceKey":"assigned","destinationUnit":{"$ref":"17"},"destinationKey":"enter","guid":"93156066-2453-415c-9085-a71f3c4555db","$type":"Unity.VisualScripting.ControlConnection"},{"sourceUnit":{"$ref":"9"},"sourceKey":"trigger","destinationUnit":{"$ref":"17"},"destinationKey":"enter","guid":"baef48b8-1e89-45fc-b330-84926de4a8bf","$type":"Unity.VisualScripting.ControlConnection"}],"$version":"A"}}'
+    _objectReferences: []
