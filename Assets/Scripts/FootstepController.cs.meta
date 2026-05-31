@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4fffbbfe81536e54a8ba82a301d3ee0e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - grassFootstep: {fileID: 8300000, guid: 763f7faaefa4a414ea4f158fbd2e0406, type: 3}
+  - dirtFootstep: {fileID: 8300000, guid: 5c9ffd6da7df19448b573f5a0d326c51, type: 3}
+  - woodFootstep: {fileID: 8300000, guid: d51f099696839af4dab9682eeaa76a41, type: 3}
+  - nestFootstep: {fileID: 8300000, guid: de95b377d06993349947a65ae45bfc5c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
