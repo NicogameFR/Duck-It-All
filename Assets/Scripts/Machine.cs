@@ -12,6 +12,8 @@ public class Machine : MonoBehaviour
 
     [Header("Sound")]
     [SerializeField] private AudioClip interactionSound;
+    [SerializeField] private AudioClip clickUpgradeSound;
+    [SerializeField] private AudioClip autoUpgradeSound;
     private AudioSource audioSource;
 
     [Header("Upgrades - Clic")]
@@ -70,6 +72,8 @@ public class Machine : MonoBehaviour
         {
             ducksPerClick += clickUpgradeBonus;
             clickUpgradeLevel++;
+            if (audioSource != null && clickUpgradeSound != null)
+            audioSource.PlayOneShot(clickUpgradeSound);
             return true;
         }
         return false;
@@ -82,6 +86,8 @@ public class Machine : MonoBehaviour
         {
             autoDucksPerSecond += autoUpgradeBonus;
             autoUpgradeLevel++;
+            if (audioSource != null && autoUpgradeSound != null)
+            audioSource.PlayOneShot(autoUpgradeSound);
             return true;
         }
         return false;
