@@ -675,6 +675,8 @@ MonoBehaviour:
   interactionKey: 101
   interactionPrompt: {fileID: 772687492}
   interactionSound: {fileID: 8300000, guid: f90a769777db052488f9b9ad8b4f7ded, type: 3}
+  clickUpgradeSound: {fileID: 8300000, guid: 2f8a8f8989ad67b4c84c000e216fab08, type: 3}
+  autoUpgradeSound: {fileID: 8300000, guid: 477ca36bb286435408ae3d8f61555391, type: 3}
   clickUpgradeBaseCost: 10
   clickUpgradeBonus: 2
   autoUpgradeBaseCost: 50
@@ -788,7 +790,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -9103,6 +9105,8 @@ MonoBehaviour:
   interactionKey: 101
   interactionPrompt: {fileID: 266837735}
   interactionSound: {fileID: 8300000, guid: f90a769777db052488f9b9ad8b4f7ded, type: 3}
+  clickUpgradeSound: {fileID: 8300000, guid: 2f8a8f8989ad67b4c84c000e216fab08, type: 3}
+  autoUpgradeSound: {fileID: 8300000, guid: 477ca36bb286435408ae3d8f61555391, type: 3}
   clickUpgradeBaseCost: 10
   clickUpgradeBonus: 2
   autoUpgradeBaseCost: 50
@@ -9295,7 +9299,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.25
   m_Pitch: 1
   Loop: 0
   Mute: 0
