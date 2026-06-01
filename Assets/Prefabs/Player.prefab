@@ -226,7 +226,6 @@ GameObject:
   - component: {fileID: 904712087683508988}
   - component: {fileID: 6153940992483981277}
   - component: {fileID: 3800440866057587700}
-  - component: {fileID: 8048928459201420797}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -308,18 +307,3 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9008145275880285893}
   m_Enabled: 1
---- !u!114 &8048928459201420797
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9008145275880285893}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f96d8b102d67d06489e870e887b7c5c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  zoomSpeed: 1
-  minSize: 2
-  maxSize: 10
