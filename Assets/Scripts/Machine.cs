@@ -10,6 +10,12 @@ public class Machine : MonoBehaviour
     [SerializeField] private KeyCode interactionKey = KeyCode.E;
     [SerializeField] private GameObject interactionPrompt;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip interactionSound;
+    [SerializeField] private AudioClip clickUpgradeSound;
+    [SerializeField] private AudioClip autoUpgradeSound;
+    private AudioSource audioSource;
+
     [Header("Upgrades - Clic")]
     [SerializeField] private long clickUpgradeBaseCost = 10;
     [SerializeField] private long clickUpgradeBonus = 2;
@@ -23,7 +29,6 @@ public class Machine : MonoBehaviour
     private bool playerInRange = false;
     private float autoTimer = 0f;
 
-    // Accès public pour le menu UI
     public bool IsPlayerInRange => playerInRange;
     public long DucksPerClick => ducksPerClick;
     public long AutoDucksPerSecond => autoDucksPerSecond;
@@ -34,17 +39,14 @@ public class Machine : MonoBehaviour
     {
         if (interactionPrompt != null)
             interactionPrompt.SetActive(false);
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Update()
     {
-        // Interaction manuelle avec E
         if (playerInRange && Input.GetKeyDown(interactionKey))
-        {
             Interact();
-        }
 
-        // Production automatique
         if (autoDucksPerSecond > 0)
         {
             autoTimer += Time.deltaTime;
@@ -59,9 +61,10 @@ public class Machine : MonoBehaviour
     private void Interact()
     {
         DuckCounter.Instance.AddDucks(ducksPerClick);
+        if (audioSource != null && interactionSound != null)
+            audioSource.PlayOneShot(interactionSound);
     }
 
-    // Appelé par le bouton "Upgrade clic"
     public bool BuyClickUpgrade()
     {
         long cost = GetClickUpgradeCost();
@@ -69,12 +72,13 @@ public class Machine : MonoBehaviour
         {
             ducksPerClick += clickUpgradeBonus;
             clickUpgradeLevel++;
+            if (audioSource != null && clickUpgradeSound != null)
+            audioSource.PlayOneShot(clickUpgradeSound);
             return true;
         }
         return false;
     }
 
-    // Appelé par le bouton "Upgrade auto"
     public bool BuyAutoUpgrade()
     {
         long cost = GetAutoUpgradeCost();
@@ -82,6 +86,8 @@ public class Machine : MonoBehaviour
         {
             autoDucksPerSecond += autoUpgradeBonus;
             autoUpgradeLevel++;
+            if (audioSource != null && autoUpgradeSound != null)
+            audioSource.PlayOneShot(autoUpgradeSound);
             return true;
         }
         return false;
