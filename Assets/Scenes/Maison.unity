@@ -845,6 +845,8 @@ GameObject:
   - component: {fileID: 311909711}
   - component: {fileID: 311909710}
   - component: {fileID: 311909709}
+  - component: {fileID: 311909714}
+  - component: {fileID: 311909715}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -936,6 +938,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &311909714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311909708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _data:
+    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
+    _objectReferences: []
+--- !u!114 &311909715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 311909708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2fe5546f775c47d2820aa5e8a715f53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _data:
+    _json: '{"nest":{"source":"Macro","macro":0,"embed":null}}'
+    _objectReferences:
+    - {fileID: 11400000, guid: db7ed79b6dcbbf3489254552d9b3ed98, type: 2}
 --- !u!1 &316235801
 GameObject:
   m_ObjectHideFlags: 0
@@ -947,6 +980,7 @@ GameObject:
   - component: {fileID: 316235802}
   - component: {fileID: 316235804}
   - component: {fileID: 316235803}
+  - component: {fileID: 316235806}
   m_Layer: 5
   m_Name: DuckCounterPanel
   m_TagString: Untagged
@@ -1012,6 +1046,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 316235801}
   m_CullTransparentMesh: 1
+--- !u!114 &316235806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316235801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e741851cba3ad425c91ecf922cc6b379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _data:
+    _json: '{"declarations":{"Kind":"Object","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
+    _objectReferences: []
 --- !u!1 &368189796
 GameObject:
   m_ObjectHideFlags: 0
@@ -9805,8 +9854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _data:
-    _json: '{"declarations":{"Kind":"Scene","collection":{"$content":[{"name":"duckCount","value":{"$content":0,"$type":"System.Int32"},"typeHandle":{"Identification":"System.Int32,
-      mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089","$version":"A"},"$version":"A"}],"$version":"A"},"$version":"A"}}'
+    _json: '{"declarations":{"Kind":"Scene","collection":{"$content":[],"$version":"A"},"$version":"A"}}'
     _objectReferences: []
 --- !u!4 &1777214381
 Transform:
@@ -10552,18 +10600,13 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1879747080474829901}
   m_SourcePrefab: {fileID: 100100000, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
---- !u!1 &1879747080474829892 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7111939630863035032, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
-  m_PrefabInstance: {fileID: 1879747080474829891}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1879747080474829893
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1879747080474829892}
+  m_GameObject: {fileID: 8693244065784434395}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4fffbbfe81536e54a8ba82a301d3ee0e, type: 3}
@@ -10580,7 +10623,7 @@ AudioSource:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1879747080474829892}
+  m_GameObject: {fileID: 8693244065784434395}
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
@@ -10783,6 +10826,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63ac7e8abd117ce4dbf2f698f86ba946, type: 3}
+--- !u!1 &8693244065784434395 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7111939630863035032, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
+  m_PrefabInstance: {fileID: 1879747080474829891}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

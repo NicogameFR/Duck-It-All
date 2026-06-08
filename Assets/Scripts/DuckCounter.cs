@@ -10,16 +10,17 @@ public class DuckCounter : MonoBehaviour
 
     private long duckCount = 0;
 
-    private void Awake()
+private void Awake()
+{
+    if (Instance != null && Instance != this)
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        Instance = this;
-        UpdateUI();
+        Destroy(gameObject);
+        return;
     }
+    Instance = this;
+    DontDestroyOnLoad(gameObject);
+    UpdateUI();
+}
 
     public void AddDucks(long amount)
     {
