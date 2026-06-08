@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819293a4b5c6d7e8f0, type: 3}
+  m_Name: MareACanards
+  m_EditorClassIdentifier: 
+  buildingId: mare_a_canards
+  displayName: Mare a canards
+  type: 1
+  unlockThreshold: 50
+  tiers:
+  - tierName: Flaque
+    upgradeCost: 50
+    production: 5
+    frames:
+    - {fileID: 21300000, guid: 930c57f4b00117b02c825897ea1bfe00, type: 3}
+    - {fileID: 21300000, guid: 9db2474be763b1544dc7134ea968f4a9, type: 3}
+    - {fileID: 21300000, guid: baed44d37a80b6768c4fb22075100517, type: 3}
+    - {fileID: 21300000, guid: 9623bd1a1f18e4ddd6da159f8bda127d, type: 3}
+  - tierName: Mare propre
+    upgradeCost: 400
+    production: 60
+    frames:
+    - {fileID: 21300000, guid: 902989f69f5444fade862f367a470d1b, type: 3}
+    - {fileID: 21300000, guid: 1e9e7a80f50a4e6fb1a3c2d8b10140d0, type: 3}
+    - {fileID: 21300000, guid: c04371bbc8aca996036ddec9364aea0d, type: 3}
+    - {fileID: 21300000, guid: 2aac1998e975f4bc81650a62b77ba988, type: 3}
+  - tierName: Etang amenage
+    upgradeCost: 6000
+    production: 800
+    frames:
+    - {fileID: 21300000, guid: 4055abeaa82faa3e5bea7d43603fbc32, type: 3}
+    - {fileID: 21300000, guid: f7fe29d947c7c1a1f0a0b0b5d2ca8a4b, type: 3}
+    - {fileID: 21300000, guid: 1a6aeefc1e1c39d3a67df4caca577d5f, type: 3}
+    - {fileID: 21300000, guid: 34c5457012140b7851015c9fc5085287, type: 3}
+  - tierName: Lac a canards
+    upgradeCost: 120000
+    production: 12000
+    frames:
+    - {fileID: 21300000, guid: ab87bb9c2f05a876626575a50434db83, type: 3}
+    - {fileID: 21300000, guid: d51d3e5143e096b38d4b04067d4222ca, type: 3}
+    - {fileID: 21300000, guid: 3ff401bf379129a8f01cbde208ff06dd, type: 3}
+    - {fileID: 21300000, guid: abe5baccf8fdf6b5eaef681615362ee2, type: 3}
+  - tierName: Bassin sacre
+    upgradeCost: 8000000
+    production: 200000
+    frames:
+    - {fileID: 21300000, guid: 2c4045db8c8f01d844a36c2c69457861, type: 3}
+    - {fileID: 21300000, guid: 2db1b0143ae084ec51c994ef9143349b, type: 3}
+    - {fileID: 21300000, guid: 4cb5956473cf5e4b613049868e0a64e2, type: 3}
+    - {fileID: 21300000, guid: cf08a72d16b1095a2315249ce3d4533b, type: 3}
+  - tierName: Ocean canardesque
+    upgradeCost: 400000000
+    production: 4000000
+    frames:
+    - {fileID: 21300000, guid: 9ba27bae8b46bcfbf373b8b9cfe14422, type: 3}
+    - {fileID: 21300000, guid: 3fd8c67347a442e233259e500b5f0725, type: 3}
+    - {fileID: 21300000, guid: 14845ec76894d69245bc5e00456df983, type: 3}
+    - {fileID: 21300000, guid: e1ff2094fb6595ae65ec6501edd270a8, type: 3}
