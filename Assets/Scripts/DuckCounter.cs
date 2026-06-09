@@ -9,6 +9,10 @@ public class DuckCounter : MonoBehaviour
     [SerializeField] private TMP_Text duckCountText;
 
     private long duckCount = 0;
+    private long totalProduced = 0; // lifetime ducks produced (never decreases) - used for unlocks
+
+    // Total ducks ever produced. Spending does not reduce it, so buildings stay unlocked.
+    public long TotalProduced => totalProduced;
 
     private void Awake()
     {
@@ -18,16 +22,19 @@ public class DuckCounter : MonoBehaviour
             return;
         }
         Instance = this;
+        DontDestroyOnLoad(gameObject);
         UpdateUI();
     }
 
     public void AddDucks(long amount)
     {
+        if (amount <= 0) return;
         duckCount += amount;
+        totalProduced += amount;
         UpdateUI();
     }
 
-    // Retourne true si la dépense a réussi (assez de canards), false sinon
+    // Returns true if the spend succeeded (enough ducks), false otherwise.
     public bool SpendDucks(long amount)
     {
         if (duckCount < amount)
@@ -38,7 +45,7 @@ public class DuckCounter : MonoBehaviour
         return true;
     }
 
-    // Vérifie si on a assez sans rien dépenser
+    // Checks affordability without spending.
     public bool CanAfford(long amount)
     {
         return duckCount >= amount;
