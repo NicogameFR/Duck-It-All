@@ -1,7 +1,7 @@
 using System.Globalization;
 
-/// Formats large duck counts with the GDD units (French long scale):
-/// K = 10^3, M = 10^6, Md = 10^9, Bd = 10^12, Td = 10^15.
+// Met en forme les grands nombres de canards avec les unites du GDD :
+// K = 10^3, M = 10^6, Md = 10^9, Bd = 10^12, Td = 10^15.
 public static class NumberFormatter
 {
     private static readonly (double value, string suffix)[] Scales =

@@ -2,16 +2,16 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-/// Drives the upgrade panel for a Building. Shows the panel when the player
-/// is in range and refreshes the title / info / action button each frame.
-/// Place this on the Canvas object; menuPanel is a child that gets toggled.
+// Gere le panneau d'amelioration d'un Building. Affiche le panneau quand le joueur
+// est a portee et met a jour le titre / l'info / le bouton a chaque frame.
+// A placer sur l'objet Canvas ; menuPanel est un enfant qu'on affiche ou cache.
 public class BuildingUpgradeUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Building building;
     [SerializeField] private GameObject menuPanel;
 
-    [Header("UI")]
+    [Header("Interface")]
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text infoText;
     [SerializeField] private Button actionButton;
