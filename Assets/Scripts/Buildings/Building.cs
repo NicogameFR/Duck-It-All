@@ -1,30 +1,30 @@
 using UnityEngine;
 
-/// A building / machine driven by a BuildingData asset.
-/// Handles unlocking, building, upgrading (single tier track), production
-/// (manual click or idle auto), and persists its tier across scene changes
-/// through BuildingManager.
+// Batiment / machine pilote par un asset BuildingData.
+// Gere le deblocage, la construction, l'amelioration (une seule piste de paliers),
+// la production (clic manuel ou automatique) et conserve son palier d'une scene
+// a l'autre via le BuildingManager.
 [RequireComponent(typeof(AudioSource))]
 public class Building : MonoBehaviour
 {
-    [Header("Data")]
+    [Header("Donnees")]
     [SerializeField] private BuildingData data;
 
     [Header("Interaction")]
     [SerializeField] private KeyCode interactionKey = KeyCode.E;
     [SerializeField] private bool clickToProduce = true;
 
-    [Header("Visuals")]
+    [Header("Visuel")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private SpriteAnimator spriteAnimator;
 
-    [Header("Sounds")]
+    [Header("Sons")]
     [SerializeField] private AudioClip produceSound;
     [SerializeField] private AudioClip upgradeSound;
     [SerializeField] private AudioClip unlockSound;
 
     private AudioSource audioSource;
-    private int currentTier = -1; // -1 = not built
+    private int currentTier = -1; // -1 = pas encore construit
     private bool playerInRange;
     private float autoTimer;
 
@@ -38,7 +38,7 @@ public class Building : MonoBehaviour
     private long TotalProduced()
         => DuckCounter.Instance != null ? DuckCounter.Instance.TotalProduced : 0;
 
-    /// Cost of the next action (build if not built, else upgrade). -1 if maxed.
+    // Cout de la prochaine action (construction si pas construit, sinon amelioration). -1 si au max.
     public long NextCost()
     {
         if (data == null) return -1;
@@ -95,7 +95,7 @@ public class Building : MonoBehaviour
         }
         else
         {
-            // Auto-build buildings that are free & unlocked from the start (Quack-O-Matic).
+            // Auto-construit les batiments gratuits et debloques des le depart (Quack-O-Matic).
             currentTier = (data.unlockThreshold <= 0 && data.GetTier(0).upgradeCost <= 0) ? 0 : -1;
             Save();
         }
@@ -143,7 +143,7 @@ public class Building : MonoBehaviour
         PlaySound(produceSound);
     }
 
-    /// Called by the UI button: builds the building if not built, otherwise upgrades it.
+    // Appelee par le bouton de l'UI : construit le batiment s'il ne l'est pas, sinon l'ameliore.
     public bool TryBuildOrUpgrade()
     {
         if (data == null || !IsUnlocked || IsMaxed) return false;
@@ -163,7 +163,7 @@ public class Building : MonoBehaviour
     private void ApplyVisual()
     {
         if (data == null) return;
-        int vt = Mathf.Max(0, currentTier); // show base look even before built
+        int vt = Mathf.Max(0, currentTier); // affiche le visuel de base meme avant construction
         var frames = data.GetTier(vt).frames;
         if (spriteAnimator != null)
         {

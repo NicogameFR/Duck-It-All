@@ -2,32 +2,32 @@ using UnityEngine;
 
 public enum BuildingType
 {
-    Manual, // produces on click / interaction (Quack-O-Matic)
-    Idle    // produces automatically over time
+    Manual, // produit au clic / a l'interaction (Quack-O-Matic)
+    Idle    // produit tout seul au fil du temps
 }
 
 [System.Serializable]
 public struct BuildingTier
 {
-    public string tierName;   // displayed name of this tier
-    public long upgradeCost;  // cost to reach this tier (tier 0 = build cost)
-    public long production;    // c/clic if Manual, c/s if Idle
-    public Sprite[] frames;    // animation frames for this tier (played in loop)
+    public string tierName;   // nom affiche de ce palier
+    public long upgradeCost;  // cout pour atteindre ce palier (palier 0 = cout de construction)
+    public long production;   // c/clic si Manual, c/s si Idle
+    public Sprite[] frames;   // frames d'animation de ce palier (jouees en boucle)
 }
 
 [CreateAssetMenu(fileName = "BuildingData", menuName = "DuckItAll/Building Data")]
 public class BuildingData : ScriptableObject
 {
-    [Tooltip("Unique key used to save/restore the tier across scenes. Must differ for each building.")]
+    [Tooltip("Cle unique pour sauvegarder/restaurer le palier entre les scenes. Doit etre differente pour chaque batiment.")]
     public string buildingId;
 
     public string displayName;
     public BuildingType type = BuildingType.Idle;
 
-    [Tooltip("Total ducks PRODUCED before this building becomes available.")]
+    [Tooltip("Nombre total de canards produits necessaire pour debloquer ce batiment.")]
     public long unlockThreshold;
 
-    [Tooltip("6 tiers expected: palier 0 (build) + 5 upgrades. Each tier has its own animation frames.")]
+    [Tooltip("6 paliers attendus : palier 0 (construction) + 5 ameliorations. Chaque palier a ses propres frames.")]
     public BuildingTier[] tiers;
 
     public int MaxTier => tiers != null && tiers.Length > 0 ? tiers.Length - 1 : 0;

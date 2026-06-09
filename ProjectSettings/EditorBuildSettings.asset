@@ -17,4 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ferme.unity
     guid: 974de76b927edc4498f65f4c582bd3ce
+  - enabled: 1
+    path: Assets/Scenes/Maison Fred.unity
+    guid: d77cc4d2b4e3e0d4bab1b467870f8046
+  - enabled: 1
+    path: Assets/Scenes/Musée.unity
+    guid: 9593dec52b12fde4daa6556a3741723b
   m_configObjects: {}

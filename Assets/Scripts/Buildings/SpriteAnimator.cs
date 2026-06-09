@@ -1,8 +1,8 @@
 using UnityEngine;
 
-/// Plays a looping sprite animation on the SpriteRenderer.
-/// The current frame set is provided by Building (one set per tier),
-/// so the building's animation changes as it is upgraded.
+// Joue une animation de sprites en boucle sur le SpriteRenderer.
+// Le jeu de frames courant est fourni par Building (un jeu par palier),
+// donc l'animation du batiment change quand on l'ameliore.
 [RequireComponent(typeof(SpriteRenderer))]
 public class SpriteAnimator : MonoBehaviour
 {

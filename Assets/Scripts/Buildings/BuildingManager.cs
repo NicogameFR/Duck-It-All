@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Keeps every building's current tier alive across scene changes.
-/// Each Building stores its tier here; when a scene reloads, the Building
-/// reads it back so upgrades are never lost when the player changes scene.
+// Conserve le palier courant de chaque batiment d'une scene a l'autre.
+// Chaque Building y stocke son palier ; quand une scene se recharge, le Building
+// le relit, donc les ameliorations ne sont jamais perdues en changeant de scene.
 public class BuildingManager : MonoBehaviour
 {
     public static BuildingManager Instance { get; private set; }
 
-    // buildingId -> current tier (-1 = not built yet)
+    // buildingId -> palier courant (-1 = pas encore construit)
     private readonly Dictionary<string, int> tiers = new Dictionary<string, int>();
 
     private void Awake()
