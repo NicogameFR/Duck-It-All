@@ -26,40 +26,40 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 7878d8900aa74e5413d3e1b4deac381b, type: 3}
     - {fileID: 21300000, guid: 756764b1765df0db48c1e3a94d500ae0, type: 3}
   - tierName: Quack-O-Matic Mk.II
-    upgradeCost: 10
-    production: 6
+    upgradeCost: 80
+    production: 10
     frames:
     - {fileID: 21300000, guid: d6b25852ff1080204130828f76f49657, type: 3}
     - {fileID: 21300000, guid: 3a59144cb0924b74585d90281e5c5db1, type: 3}
     - {fileID: 21300000, guid: 998b0457777e98ffd6f67fcb583fdc17, type: 3}
     - {fileID: 21300000, guid: 7f734586e18a7ca8f953475345f37e20, type: 3}
   - tierName: Quack-O-Matic Mk.III
-    upgradeCost: 1200
-    production: 40
+    upgradeCost: 3000
+    production: 100
     frames:
     - {fileID: 21300000, guid: 45b6177df4a42a4eb6a8da45662b159f, type: 3}
     - {fileID: 21300000, guid: 25ff4e890f5e1336a8bd61dc65cdd390, type: 3}
     - {fileID: 21300000, guid: 7540b26ed9cf89009dd513b9c87213f2, type: 3}
     - {fileID: 21300000, guid: e354422b022dbed33bf02d2ff0b40e20, type: 3}
   - tierName: Quack-O-Matic 3000
-    upgradeCost: 9000
-    production: 250
+    upgradeCost: 150000
+    production: 2000
     frames:
     - {fileID: 21300000, guid: 7d5dab09d9486df1f2b765ed97866379, type: 3}
     - {fileID: 21300000, guid: 3d066b7b96a9c88e97088424d799fbfa, type: 3}
     - {fileID: 21300000, guid: d29476332c4b2358437c305f2318d901, type: 3}
     - {fileID: 21300000, guid: d542bbea8f3247d85a272c324a8d10ca, type: 3}
   - tierName: Quack-O-Matic Divine
-    upgradeCost: 75000
-    production: 1500
+    upgradeCost: 20000000
+    production: 50000
     frames:
     - {fileID: 21300000, guid: 6f443257221b60ea6fe60e03f7abbefd, type: 3}
     - {fileID: 21300000, guid: 0cbba9d482ba189382f67be9469ed8aa, type: 3}
     - {fileID: 21300000, guid: c3b571c8334b67833100d3b30217d99e, type: 3}
     - {fileID: 21300000, guid: 9b72934ec659fa07333eb5e3556af772, type: 3}
   - tierName: Quack-O-Matic Infini
-    upgradeCost: 600000
-    production: 9000
+    upgradeCost: 2000000000
+    production: 2000000
     frames:
     - {fileID: 21300000, guid: 471153ba6bdf7756651caf272554fb68, type: 3}
     - {fileID: 21300000, guid: 84a2a67df045a2f3d07ebd496462a789, type: 3}
