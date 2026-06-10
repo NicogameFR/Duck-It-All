@@ -18,48 +18,48 @@ MonoBehaviour:
   unlockThreshold: 400
   tiers:
   - tierName: Cabane simple
-    upgradeCost: 2400
-    production: 90
+    upgradeCost: 5000
+    production: 200
     frames:
     - {fileID: 21300000, guid: 6f739d7c476b7d407ca97985e57b27ef, type: 3}
     - {fileID: 21300000, guid: 3b46f278920b688b990a995d4334bc78, type: 3}
     - {fileID: 21300000, guid: 0954d68d79d8e7cf1d568e36ae8bfcef, type: 3}
     - {fileID: 21300000, guid: 97b01e382450ae299d9c38013acd7922, type: 3}
   - tierName: Poulailler double
-    upgradeCost: 18000
-    production: 550
+    upgradeCost: 60000
+    production: 3000
     frames:
     - {fileID: 21300000, guid: 04fb412e2162ceb308c2eaa05e98bc4f, type: 3}
     - {fileID: 21300000, guid: c74726527bd7f3c4c5d32c01017b9598, type: 3}
     - {fileID: 21300000, guid: 7a8e3f33d08be767d8c94d65f72d7386, type: 3}
     - {fileID: 21300000, guid: 6e5df38b6e57edb5783c44ae8135a132, type: 3}
   - tierName: Grange texane
-    upgradeCost: 135000
-    production: 3000
+    upgradeCost: 800000
+    production: 50000
     frames:
     - {fileID: 21300000, guid: 2f63e413e79715235a240554dd32138b, type: 3}
     - {fileID: 21300000, guid: bd6c8c34fd58243ef5fdcecf170a7412, type: 3}
     - {fileID: 21300000, guid: 8f78dc1caaa61dbc6bb3b5f6fd48a2b1, type: 3}
     - {fileID: 21300000, guid: e92650b7203d4abb442b747200ef83e2, type: 3}
   - tierName: Mega-poulailler
-    upgradeCost: 1000000
-    production: 16000
+    upgradeCost: 12000000
+    production: 800000
     frames:
     - {fileID: 21300000, guid: cf84261ee380ab13f6d4367ee2666a2e, type: 3}
     - {fileID: 21300000, guid: 4d9efd51e43e5afd21f571d285714764, type: 3}
     - {fileID: 21300000, guid: 0f2e31dab2035993c09437edfb5f1d01, type: 3}
     - {fileID: 21300000, guid: 5a4848be10d15eadd0c72c4ef19f92ea, type: 3}
   - tierName: Complexe avicole
-    upgradeCost: 7500000
-    production: 90000
+    upgradeCost: 300000000
+    production: 15000000
     frames:
     - {fileID: 21300000, guid: 5378464f71cdcf7a18e21c89623ee3a7, type: 3}
     - {fileID: 21300000, guid: b9699def126f5d5077bf0592bac16ea1, type: 3}
     - {fileID: 21300000, guid: 2cd08e7d61ad530e6659b0a4cec36a2a, type: 3}
     - {fileID: 21300000, guid: 29204e99250f04bc5ef8fd7b7ecd214e, type: 3}
   - tierName: Empire des poulaillers
-    upgradeCost: 54000000
-    production: 500000
+    upgradeCost: 8000000000
+    production: 300000000
     frames:
     - {fileID: 21300000, guid: 59f8e7fc8575c7e7cafc08dfd3cba549, type: 3}
     - {fileID: 21300000, guid: 00d7112dc091eb2f6aa438c66b37ebd4, type: 3}

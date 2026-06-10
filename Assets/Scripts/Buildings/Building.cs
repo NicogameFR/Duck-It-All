@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// Batiment / machine pilote par un asset BuildingData.
-// Gere le deblocage, la construction, l'amelioration (une seule piste de paliers),
-// la production (clic manuel ou automatique) et conserve son palier d'une scene
-// a l'autre via le BuildingManager.
 [RequireComponent(typeof(AudioSource))]
 public class Building : MonoBehaviour
 {
@@ -13,6 +9,7 @@ public class Building : MonoBehaviour
     [Header("Interaction")]
     [SerializeField] private KeyCode interactionKey = KeyCode.E;
     [SerializeField] private bool clickToProduce = true;
+    [SerializeField] private float holdRepeatInterval = 0.1f; // cadence du spam quand E est maintenue (s)
 
     [Header("Visuel")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -26,7 +23,7 @@ public class Building : MonoBehaviour
     private AudioSource audioSource;
     private int currentTier = -1; // -1 = pas encore construit
     private bool playerInRange;
-    private float autoTimer;
+    private float holdTimer; // timer pour la repetition de l'appui maintenu
 
     public BuildingData Data => data;
     public int CurrentTier => currentTier;
@@ -38,7 +35,6 @@ public class Building : MonoBehaviour
     private long TotalProduced()
         => DuckCounter.Instance != null ? DuckCounter.Instance.TotalProduced : 0;
 
-    // Cout de la prochaine action (construction si pas construit, sinon amelioration). -1 si au max.
     public long NextCost()
     {
         if (data == null) return -1;
@@ -73,6 +69,7 @@ public class Building : MonoBehaviour
     {
         EnsureManager();
         LoadState();
+        RegisterIdleProduction();   // declare sa production au manager
         ApplyVisual();
     }
 
@@ -107,27 +104,38 @@ public class Building : MonoBehaviour
             BuildingManager.Instance.SetTier(data.buildingId, currentTier);
     }
 
+    // Transmet la production/seconde idle au manager (0 si manuel ou pas construit).
+    private void RegisterIdleProduction()
+    {
+        if (data == null || BuildingManager.Instance == null) return;
+        long prod = (data.type == BuildingType.Idle && IsBuilt) ? CurrentProduction() : 0;
+        BuildingManager.Instance.SetIdleProduction(data.buildingId, prod);
+    }
+
     private void Update()
     {
         if (data == null) return;
 
-        if (data.type == BuildingType.Manual && IsBuilt && playerInRange
-            && Input.GetKeyDown(interactionKey))
+        // Production manuelle (clic / touche E maintenue). Reste locale : il faut etre present.
+        if (data.type == BuildingType.Manual && IsBuilt && playerInRange)
         {
-            Produce();
-        }
-
-        if (data.type == BuildingType.Idle && IsBuilt)
-        {
-            autoTimer += Time.deltaTime;
-            if (autoTimer >= 1f)
+            if (Input.GetKeyDown(interactionKey))
             {
-                int ticks = Mathf.FloorToInt(autoTimer);
-                autoTimer -= ticks;
-                if (DuckCounter.Instance != null)
-                    DuckCounter.Instance.AddDucks(CurrentProduction() * ticks);
+                Produce();
+                holdTimer = 0f;
+            }
+            else if (Input.GetKey(interactionKey))
+            {
+                holdTimer += Time.deltaTime;
+                while (holdTimer >= holdRepeatInterval)
+                {
+                    holdTimer -= holdRepeatInterval;
+                    Produce();
+                }
             }
         }
+
+        // Plus de tick idle ici : BuildingManager produit en continu, meme hors-scene.
     }
 
     private void OnMouseDown()
@@ -143,7 +151,6 @@ public class Building : MonoBehaviour
         PlaySound(produceSound);
     }
 
-    // Appelee par le bouton de l'UI : construit le batiment s'il ne l'est pas, sinon l'ameliore.
     public bool TryBuildOrUpgrade()
     {
         if (data == null || !IsUnlocked || IsMaxed) return false;
@@ -155,6 +162,7 @@ public class Building : MonoBehaviour
         bool wasBuilt = IsBuilt;
         currentTier = wasBuilt ? currentTier + 1 : 0;
         Save();
+        RegisterIdleProduction();   // met a jour la production apres amelioration
         ApplyVisual();
         PlaySound(wasBuilt ? upgradeSound : unlockSound);
         return true;
@@ -163,7 +171,7 @@ public class Building : MonoBehaviour
     private void ApplyVisual()
     {
         if (data == null) return;
-        int vt = Mathf.Max(0, currentTier); // affiche le visuel de base meme avant construction
+        int vt = Mathf.Max(0, currentTier);
         var frames = data.GetTier(vt).frames;
         if (spriteAnimator != null)
         {
