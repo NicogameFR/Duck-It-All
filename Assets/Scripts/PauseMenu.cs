@@ -15,19 +15,18 @@ public class PauseMenu : MonoBehaviour
     private static readonly HashSet<string> NoPauseScenes =
         new HashSet<string> { "mainMenu", "Intro" };
 
-    [Header("Sounds")]
-    [SerializeField] private AudioClip pauseSound;
-    [SerializeField] private AudioClip clickSound;
-    private AudioSource audioSource;
-
     private GameObject pauseMenuPanel;   // construit au runtime
-    private bool isPaused = false;
+    private bool isPaused;
+
+    private static bool subscribed;
 
     // --- Auto-bootstrap : cree un PauseMenu a chaque chargement de scene de jeu ---
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
         SpawnFor(SceneManager.GetActiveScene());
+        if (subscribed) return;            // evite un double abonnement si le domaine
+        subscribed = true;                 // n'est pas recharge entre deux Play.
         SceneManager.sceneLoaded += (scene, mode) => SpawnFor(scene);
     }
 
@@ -40,8 +39,6 @@ public class PauseMenu : MonoBehaviour
 
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
         Build();
         pauseMenuPanel.SetActive(false);
     }
@@ -60,13 +57,12 @@ public class PauseMenu : MonoBehaviour
         pauseMenuPanel.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
-        if (audioSource != null && pauseSound != null)
-            audioSource.PlayOneShot(pauseSound);
+        FeedbackManager.Instance?.PlayClick();
     }
 
     public void Resume()
     {
-        PlayClick();
+        FeedbackManager.Instance?.PlayClick();
         pauseMenuPanel.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
@@ -74,14 +70,14 @@ public class PauseMenu : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        PlayClick();
+        FeedbackManager.Instance?.PlayClick();
         Time.timeScale = 1f;
         StartCoroutine(LoadMenuDelayed());
     }
 
     public void QuitGame()
     {
-        PlayClick();
+        FeedbackManager.Instance?.PlayClick();
         StartCoroutine(QuitDelayed());
     }
 
@@ -89,12 +85,6 @@ public class PauseMenu : MonoBehaviour
     private void OnDestroy()
     {
         if (isPaused) Time.timeScale = 1f;
-    }
-
-    private void PlayClick()
-    {
-        if (audioSource != null && clickSound != null)
-            audioSource.PlayOneShot(clickSound);
     }
 
     private IEnumerator LoadMenuDelayed()
