@@ -58,7 +58,7 @@ public class BuildingManager : MonoBehaviour
 
         long total = TotalIdlePerSecond;
         if (total > 0 && DuckCounter.Instance != null)
-            DuckCounter.Instance.AddDucks(total * ticks);
+            DuckCounter.Instance.AddDucks(LootManager.ApplyProduction(RandomEventManager.Apply(total)) * ticks); // evenement + bonus trophees
     }
 
     public int GetTier(string buildingId)

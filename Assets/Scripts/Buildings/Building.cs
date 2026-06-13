@@ -135,6 +135,8 @@ public class Building : MonoBehaviour
 
         long amount = CurrentProduction() * Math.Max(1L, multiplier);
         if (amount <= 0) return;
+        amount = RandomEventManager.Apply(amount);    // evenements aleatoires (bonus/malus temporaires)
+        amount = LootManager.ApplyProduction(amount); // bonus permanents des trophees (lootbox)
 
         if (DuckCounter.Instance != null)
             DuckCounter.Instance.AddDucks(amount);

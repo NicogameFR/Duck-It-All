@@ -157,10 +157,13 @@ public class DuckCounter : MonoBehaviour
         textRect.offsetMax = new Vector2(-14f, -6f);
 
         var tmp = textGo.AddComponent<TextMeshProUGUI>();
-        tmp.fontSize = 32f;
         tmp.alignment = TextAlignmentOptions.Left;
         tmp.color = Color.white;
         tmp.raycastTarget = false;
+        tmp.enableWordWrapping = false;          // une seule ligne
+        tmp.enableAutoSizing = true;             // retrecit pour tenir dans le panneau
+        tmp.fontSizeMin = 12f;
+        tmp.fontSizeMax = 32f;
         duckCountText = tmp;
     }
 }

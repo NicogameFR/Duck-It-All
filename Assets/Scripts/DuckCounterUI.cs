@@ -48,6 +48,7 @@ public class DuckCounterUI : MonoBehaviour
         if (perSecondText != null)
         {
             long perSecond = BuildingManager.Instance != null ? BuildingManager.Instance.TotalIdlePerSecond : 0;
+            perSecond = LootManager.ApplyProduction(RandomEventManager.Apply(perSecond)); // evenement + bonus trophees
             perSecondText.text = $"{NumberFormatter.Format(perSecond)} c/s";
         }
 

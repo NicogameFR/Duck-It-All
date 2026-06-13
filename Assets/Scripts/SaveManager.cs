@@ -74,6 +74,9 @@ public class SaveManager : MonoBehaviour
         // chargees dont l'ordre de creation ne permettait pas la restauration en Awake.
         if (loaded != null && ClickController.Instance != null)
             ClickController.Instance.ClickMultiplier = Math.Max(1L, loaded.clickMultiplier);
+
+        if (loaded != null && LootManager.Instance != null)
+            LootManager.Instance.RestoreState(loaded.lootOpenCount, loaded.lootObtained);
     }
 
     private void Update()
@@ -203,6 +206,12 @@ public class SaveManager : MonoBehaviour
             data.idleRates[i] = rates.TryGetValue(ids[i], out long rate) ? rate : 0;
         }
 
+        if (LootManager.Instance != null)
+        {
+            data.lootOpenCount = LootManager.Instance.OpenCount;
+            data.lootObtained = LootManager.Instance.GetObtainedFlags();
+        }
+
         try
         {
             File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
@@ -243,6 +252,7 @@ public class SaveManager : MonoBehaviour
         if (BuildingManager.Instance != null) BuildingManager.Instance.ResetAll();
         if (UnlockManager.Instance != null) UnlockManager.Instance.ResetAll();
         if (ClickController.Instance != null) ClickController.Instance.ClickMultiplier = 1;
+        if (LootManager.Instance != null) LootManager.Instance.ResetAll();
         if (DuckCounter.Instance != null) DuckCounter.Instance.SetState(0, 0);
     }
 
@@ -268,4 +278,6 @@ public class SaveData
     public string[] buildingIds;
     public int[] buildingTiers;     // palier courant (-1 = pas construit)
     public long[] idleRates;        // production idle/s au moment du save
+    public int lootOpenCount;       // nombre d'ouvertures de lootbox (cout croissant)
+    public int[] lootObtained;      // trophees obtenus (1/0), indexe comme LootManager.Loots
 }

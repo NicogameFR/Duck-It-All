@@ -15,51 +15,51 @@ MonoBehaviour:
   buildingId: saloon_a_canards
   displayName: Saloon a canards
   type: 1
-  unlockThreshold: 550000000
+  unlockThreshold: 200000000
   tiers:
   - tierName: Saloon de bois
-    upgradeCost: 2200000000
-    production: 24000000
+    upgradeCost: 200000000
+    production: 2000000
     frames:
     - {fileID: 21300000, guid: 0ce22a27cc51e7769fdbbf99a2344d65, type: 3}
     - {fileID: 21300000, guid: 0bc63f59134f6cc911a2edbedb54af77, type: 3}
     - {fileID: 21300000, guid: 08ba003a9cf1ff4e34826beec8de6898, type: 3}
     - {fileID: 21300000, guid: be88cbe806437e4f0d377a32f804fef1, type: 3}
   - tierName: Saloon avec balcon
-    upgradeCost: 19800000000
-    production: 192000000
+    upgradeCost: 4000000000
+    production: 40000000
     frames:
     - {fileID: 21300000, guid: 504e9eb93becfa89adcaab3b7a3cc47a, type: 3}
     - {fileID: 21300000, guid: c1da95b83b45181d76f936655989d2cf, type: 3}
     - {fileID: 21300000, guid: 37b9dc7d9ec84ab8cf63ca8fd74d2499, type: 3}
     - {fileID: 21300000, guid: aa02b60d045658e9440148cddef4f4b7, type: 3}
   - tierName: Casino-saloon
-    upgradeCost: 178200000000
-    production: 1536000000
+    upgradeCost: 80000000000
+    production: 800000000
     frames:
     - {fileID: 21300000, guid: d7533b87ea4d873caccd556b529581d4, type: 3}
     - {fileID: 21300000, guid: 2d737ad5cc37cacd2c0ce2f6d736abe7, type: 3}
     - {fileID: 21300000, guid: 9df220a7a05dc1a378f47c39aac75185, type: 3}
     - {fileID: 21300000, guid: 41b4e4164dd6e0d50f8410e793c18277, type: 3}
   - tierName: Las Quackas
-    upgradeCost: 1603800000000
-    production: 12288000000
+    upgradeCost: 1500000000000
+    production: 18000000000
     frames:
     - {fileID: 21300000, guid: a20129d7d89a7d4bd4bda5e3c02fbe14, type: 3}
     - {fileID: 21300000, guid: a3e4d227cbaf4cdd70cc321b01c0f7b6, type: 3}
     - {fileID: 21300000, guid: 5618cf0849edd0dfefdf8662fba78f16, type: 3}
     - {fileID: 21300000, guid: 2eb62a167c9d1ba12069455b84c581b0, type: 3}
   - tierName: Strip des canards
-    upgradeCost: 14434200000000
-    production: 98304000000
+    upgradeCost: 30000000000000
+    production: 400000000000
     frames:
     - {fileID: 21300000, guid: 29c4ec44704d3813b07c6daaa2de038f, type: 3}
     - {fileID: 21300000, guid: 368d082107dc83b99c80cdd3e05e917a, type: 3}
     - {fileID: 21300000, guid: 0e2e65e249dab3cffc733299c5ab7c25, type: 3}
     - {fileID: 21300000, guid: 8c04b050325d8f0f976fe89b3e7dc401, type: 3}
   - tierName: Empire du Quackjack
-    upgradeCost: 129907800000000
-    production: 786432000000
+    upgradeCost: 600000000000000
+    production: 8000000000000
     frames:
     - {fileID: 21300000, guid: a524af839d9c05e389fba1cb2d6422de, type: 3}
     - {fileID: 21300000, guid: b24ef13209a87e72b115c87ffd96e274, type: 3}
