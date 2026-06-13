@@ -1,10 +1,23 @@
+using System;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
+// Compteur global de canards (singleton persistant, DontDestroyOnLoad).
+// - `long` obligatoire : le score depasse les 2 milliards (overflow int).
+// - duckCount = solde depensable ; totalProduced = cumul historique qui ne diminue
+//   jamais (il sert aux seuils de deblocage et a l'objectif des 8 milliards).
+// - Les evenements statiques notifient l'UI et les systemes (sauvegarde, deblocages)
+//   sans les coupler au cycle de vie de l'instance.
 public class DuckCounter : MonoBehaviour
 {
     public static DuckCounter Instance { get; private set; }
+
+    // Notifie chaque changement du solde depensable (UI, boutons d'achat).
+    public static event Action<long> OnDuckCountChanged;
+    // Notifie chaque changement du total produit (systeme de deblocage, barre de progression).
+    public static event Action<long> OnTotalProducedChanged;
+    // Emis quand l'instance persistante est prete (la sauvegarde s'y abonne pour restaurer l'etat).
+    public static event Action<DuckCounter> OnInstanceReady;
 
     [SerializeField] private TMP_Text duckCountText;
 
@@ -24,6 +37,7 @@ public class DuckCounter : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         UpdateUI();
+        OnInstanceReady?.Invoke(this);
     }
 
     public void AddDucks(long amount)
@@ -32,6 +46,8 @@ public class DuckCounter : MonoBehaviour
         duckCount += amount;
         totalProduced += amount;
         UpdateUI();
+        OnDuckCountChanged?.Invoke(duckCount);
+        OnTotalProducedChanged?.Invoke(totalProduced);
     }
 
     // Renvoie true si la depense a reussi (assez de canards), false sinon.
@@ -42,6 +58,7 @@ public class DuckCounter : MonoBehaviour
 
         duckCount -= amount;
         UpdateUI();
+        OnDuckCountChanged?.Invoke(duckCount);
         return true;
     }
 
@@ -53,9 +70,20 @@ public class DuckCounter : MonoBehaviour
 
     public long GetCount() => duckCount;
 
+    // Ecrase l'etat sans passer par AddDucks : utilise par la sauvegarde (restauration)
+    // et le reset de test. Ne declenche aucun feedback de gain, mais notifie l'UI.
+    public void SetState(long count, long total)
+    {
+        duckCount = Math.Max(0L, count);
+        totalProduced = Math.Max(0L, total);
+        UpdateUI();
+        OnDuckCountChanged?.Invoke(duckCount);
+        OnTotalProducedChanged?.Invoke(totalProduced);
+    }
+
     private void UpdateUI()
     {
         if (duckCountText != null)
-            duckCountText.text = $"Ducks: {duckCount:N0}";
+            duckCountText.text = $"Ducks : {NumberFormatter.Format(duckCount)}";
     }
 }

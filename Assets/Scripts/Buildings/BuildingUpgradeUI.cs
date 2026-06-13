@@ -45,8 +45,11 @@ public class BuildingUpgradeUI : MonoBehaviour
 
         if (!building.IsUnlocked)
         {
+            // Affiche la progression vers le seuil pour donner un objectif clair.
+            long total = DuckCounter.Instance != null ? DuckCounter.Instance.TotalProduced : 0;
+            double pct = data.unlockThreshold > 0 ? (double)total / data.unlockThreshold * 100.0 : 100.0;
             if (infoText != null)
-                infoText.text = $"Verrouille\nDebloque a {NumberFormatter.Format(data.unlockThreshold)} canards";
+                infoText.text = $"Verrouille - {pct:0}%\nDebloque a {NumberFormatter.Format(data.unlockThreshold)} canards\n({NumberFormatter.Format(total)} produits)";
             SetButton("Verrouille", false);
             return;
         }

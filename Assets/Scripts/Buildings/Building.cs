@@ -1,15 +1,28 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
+// Une machine de production posee dans une scene.
+// - Manual (Quack-O-Matic) : produit via ClickController (clic souris / touche E).
+// - Idle : produit en continu via BuildingManager, meme hors-scene.
+// Le batiment n'a AUCUN code d'input : il expose ProduceManual() et des evenements
+// statiques que le feedback et l'UI consomment.
 [RequireComponent(typeof(AudioSource))]
 public class Building : MonoBehaviour
 {
+    // Registre des batiments presents dans la scene (utilise par ClickController).
+    public static readonly List<Building> Actives = new List<Building>();
+
+    // (batiment, quantite) a chaque production manuelle -> texte flottant "+N", son, shake.
+    public static event Action<Building, long> OnAnyProduced;
+    // (batiment, nouveau palier, premiere construction ?) apres un achat reussi.
+    public static event Action<Building, int, bool> OnAnyTierChanged;
+
     [Header("Donnees")]
     [SerializeField] private BuildingData data;
 
     [Header("Interaction")]
-    [SerializeField] private KeyCode interactionKey = KeyCode.E;
-    [SerializeField] private bool clickToProduce = true;
-    [SerializeField] private float holdRepeatInterval = 0.1f; // cadence du spam quand E est maintenue (s)
+    [SerializeField] private bool clickToProduce = true; // autorise la production au clic souris
 
     [Header("Visuel")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -23,7 +36,6 @@ public class Building : MonoBehaviour
     private AudioSource audioSource;
     private int currentTier = -1; // -1 = pas encore construit
     private bool playerInRange;
-    private float holdTimer; // timer pour la repetition de l'appui maintenu
 
     public BuildingData Data => data;
     public int CurrentTier => currentTier;
@@ -31,6 +43,8 @@ public class Building : MonoBehaviour
     public bool IsBuilt => currentTier >= 0;
     public bool IsMaxed => data != null && currentTier >= data.MaxTier;
     public bool IsUnlocked => data == null || TotalProduced() >= data.unlockThreshold;
+    public bool IsManual => data != null && data.type == BuildingType.Manual;
+    public bool ClickToProduce => clickToProduce;
 
     private long TotalProduced()
         => DuckCounter.Instance != null ? DuckCounter.Instance.TotalProduced : 0;
@@ -65,21 +79,22 @@ public class Building : MonoBehaviour
         if (spriteAnimator == null) spriteAnimator = GetComponent<SpriteAnimator>();
     }
 
+    private void OnEnable()
+    {
+        if (!Actives.Contains(this)) Actives.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        Actives.Remove(this);
+    }
+
     private void Start()
     {
-        EnsureManager();
+        BuildingManager.EnsureExists();
         LoadState();
         RegisterIdleProduction();   // declare sa production au manager
         ApplyVisual();
-    }
-
-    private static void EnsureManager()
-    {
-        if (BuildingManager.Instance == null)
-        {
-            var go = new GameObject("BuildingManager");
-            go.AddComponent<BuildingManager>();
-        }
     }
 
     private void LoadState()
@@ -112,43 +127,19 @@ public class Building : MonoBehaviour
         BuildingManager.Instance.SetIdleProduction(data.buildingId, prod);
     }
 
-    private void Update()
+    // Production manuelle declenchee par ClickController (clic souris ou touche E).
+    // Le multiplicateur global de clic est applique par l'appelant.
+    public void ProduceManual(long multiplier = 1)
     {
-        if (data == null) return;
+        if (!IsManual || !IsBuilt) return;
 
-        // Production manuelle (clic / touche E maintenue). Reste locale : il faut etre present.
-        if (data.type == BuildingType.Manual && IsBuilt && playerInRange)
-        {
-            if (Input.GetKeyDown(interactionKey))
-            {
-                Produce();
-                holdTimer = 0f;
-            }
-            else if (Input.GetKey(interactionKey))
-            {
-                holdTimer += Time.deltaTime;
-                while (holdTimer >= holdRepeatInterval)
-                {
-                    holdTimer -= holdRepeatInterval;
-                    Produce();
-                }
-            }
-        }
+        long amount = CurrentProduction() * Math.Max(1L, multiplier);
+        if (amount <= 0) return;
 
-        // Plus de tick idle ici : BuildingManager produit en continu, meme hors-scene.
-    }
-
-    private void OnMouseDown()
-    {
-        if (clickToProduce && data != null && data.type == BuildingType.Manual && IsBuilt)
-            Produce();
-    }
-
-    private void Produce()
-    {
         if (DuckCounter.Instance != null)
-            DuckCounter.Instance.AddDucks(CurrentProduction());
+            DuckCounter.Instance.AddDucks(amount);
         PlaySound(produceSound);
+        OnAnyProduced?.Invoke(this, amount);
     }
 
     public bool TryBuildOrUpgrade()
@@ -165,6 +156,7 @@ public class Building : MonoBehaviour
         RegisterIdleProduction();   // met a jour la production apres amelioration
         ApplyVisual();
         PlaySound(wasBuilt ? upgradeSound : unlockSound);
+        OnAnyTierChanged?.Invoke(this, currentTier, !wasBuilt);
         return true;
     }
 
