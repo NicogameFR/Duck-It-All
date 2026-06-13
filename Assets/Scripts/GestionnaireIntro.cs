@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro; 
+using TMPro;
 
 public class GestionnaireIntro : MonoBehaviour
 {
@@ -13,20 +13,24 @@ public class GestionnaireIntro : MonoBehaviour
 
     [Header("Contenu de l'intro")]
     public Sprite[] mesImages;
-    [TextArea(3, 5)] 
+    [TextArea(3, 5)]
     public string[] mesTextes;
 
     [Header("Paramètres")]
-    public float tempsAffichageImage = 4f; // Chaque couple image/texte reste 4 secondes
-    public float vitesseFondu = 1f;       // Temps que prend le fondu (1 seconde)
+    public float tempsLecture = 2.5f;     // Temps de lecture APRÈS que le texte soit écrit
+    public float vitesseFondu = 1f;       // Durée d'un fondu (en secondes)
+    public float vitesseFrappe = 35f;     // Caractères écrits par seconde (machine à écrire)
     public string nomDeLaSceneSuivante = "Ferme";
 
     private int indexActuel = 0;
 
     void Start()
     {
-        // On force l'écran noir à être totalement opaque au début du jeu
+        // L'écran est totalement noir au lancement
         SetAlpha(ecranNoir, 1f);
+
+        // Contour + ombre pour rester lisible sur n'importe quel fond
+        AppliquerLisibilite();
 
         if (mesImages.Length == mesTextes.Length && mesImages.Length > 0)
         {
@@ -42,20 +46,24 @@ public class GestionnaireIntro : MonoBehaviour
     {
         while (indexActuel < mesImages.Length)
         {
-            // 1. On configure les éléments de la diapo actuelle (pendant que c'est noir)
+            // 1. On prépare la diapo pendant que l'écran est encore noir
             composantImage.sprite = mesImages[indexActuel];
             composantTexte.text = mesTextes[indexActuel];
+            composantTexte.maxVisibleCharacters = 0; // on cache tout le texte
+            composantTexte.ForceMeshUpdate();         // calcule le nombre de caractères
 
-            // 2. Fondu au transparent (L'image et le texte apparaissent)
+            // 2. Fondu d'ouverture : l'image apparaît (le texte est encore invisible)
             yield return StartCoroutine(FaireUnFondu(1f, 0f));
 
-            // 3. Attente de 4 secondes pendant que le joueur lit et regarde
-            yield return new WaitForSeconds(tempsAffichageImage);
+            // 3. Effet machine à écrire : le texte s'écrit lettre par lettre
+            yield return StartCoroutine(EffetMachineAEcrire());
 
-            // 4. Fondu au noir (L'image et le texte disparaissent)
+            // 4. Petite pause pour laisser le temps de lire la phrase complète
+            yield return new WaitForSeconds(tempsLecture);
+
+            // 5. Fondu de fermeture : tout disparaît
             yield return StartCoroutine(FaireUnFondu(0f, 1f));
 
-            // On passe à la diapo suivante
             indexActuel++;
         }
 
@@ -63,7 +71,23 @@ public class GestionnaireIntro : MonoBehaviour
         SceneManager.LoadScene(nomDeLaSceneSuivante);
     }
 
-    // Le moteur mathématique de notre transition douce
+    // Révèle les caractères un à un en jouant sur maxVisibleCharacters
+    IEnumerator EffetMachineAEcrire()
+    {
+        int nbCaracteres = composantTexte.textInfo.characterCount;
+        float delai = (vitesseFrappe > 0f) ? 1f / vitesseFrappe : 0f;
+
+        for (int visibles = 1; visibles <= nbCaracteres; visibles++)
+        {
+            composantTexte.maxVisibleCharacters = visibles;
+            yield return new WaitForSeconds(delai);
+        }
+
+        // Sécurité : on s'assure que toute la phrase est bien affichée
+        composantTexte.maxVisibleCharacters = nbCaracteres;
+    }
+
+    // Le moteur de transition douce (fondu de l'écran noir)
     IEnumerator FaireUnFondu(float alphaDebut, float alphaFin)
     {
         float temps = 0f;
@@ -74,10 +98,32 @@ public class GestionnaireIntro : MonoBehaviour
             SetAlpha(ecranNoir, nouvelAlpha);
             yield return null;
         }
-        SetAlpha(ecranNoir, alphaFin); // Sécurité pour s'assurer d'être pile à la valeur de fin
+        SetAlpha(ecranNoir, alphaFin);
     }
 
-    // Petite fonction utilitaire pour modifier la transparence (l'Alpha) d'une image UI
+    // Ajoute un contour noir + une ombre portée au texte pour qu'il reste
+    // lisible quelle que soit l'image de fond (ciel clair, herbe, etc.).
+    // On modifie une INSTANCE du matériau (fontMaterial), pas le matériau partagé.
+    void AppliquerLisibilite()
+    {
+        if (composantTexte == null) return;
+
+        Material mat = composantTexte.fontMaterial;
+
+        // Contour noir : détache nettement les lettres des fonds clairs
+        mat.SetColor(ShaderUtilities.ID_OutlineColor, Color.black);
+        mat.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.2f);
+
+        // Ombre portée douce (underlay) pour le relief
+        mat.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+        mat.SetColor(ShaderUtilities.ID_UnderlayColor, new Color(0f, 0f, 0f, 0.75f));
+        mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetX, 0.8f);
+        mat.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.8f);
+        mat.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0.2f);
+        mat.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.35f);
+    }
+
+    // Modifie la transparence (Alpha) d'une image UI
     void SetAlpha(Image image, float valeurAlpha)
     {
         Color c = image.color;
