@@ -3940,7 +3940,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44af189c68e973b47ab7f401e7bcd82e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  trophyObjects: []
+  trophyObjects:
+  - {fileID: 639648531}
+  - {fileID: 1926530213}
+  - {fileID: 669393376}
+  - {fileID: 1575529815}
+  - {fileID: 917258629}
+  - {fileID: 1418735343}
+  - {fileID: 120568697}
+  - {fileID: 1703007682}
   showLockedSlots: 0
   tintByRarity: 0
 --- !u!4 &725784168
