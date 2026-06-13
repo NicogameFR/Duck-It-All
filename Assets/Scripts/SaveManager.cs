@@ -254,6 +254,8 @@ public class SaveManager : MonoBehaviour
         if (ClickController.Instance != null) ClickController.Instance.ClickMultiplier = 1;
         if (LootManager.Instance != null) LootManager.Instance.ResetAll();
         if (DuckCounter.Instance != null) DuckCounter.Instance.SetState(0, 0);
+
+        PlayerPrefs.DeleteKey(VictoryScreen.SeenKey); // l'ecran de victoire pourra se redeclencher
     }
 
     // Reset de test (Ctrl+Shift+R) : comme une nouvelle partie + rechargement de la scene active.
