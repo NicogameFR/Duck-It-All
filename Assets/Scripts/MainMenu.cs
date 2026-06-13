@@ -20,30 +20,29 @@ public class MainMenu : MonoBehaviour
     {
         audioSource = GetComponent<AudioSource>();
         // "Continuer" : on branche le clic EN CODE (pas d'onClick a configurer dans
-        // la scene) et on grise le bouton s'il n'existe aucune sauvegarde.
+        // la scene) et on grise le bouton s'il n'existe aucune sauvegarde sur disque.
         if (continueButton != null)
         {
             continueButton.onClick.AddListener(OnContinueButton);
-            continueButton.interactable = SaveSystem.HasSave();
+            continueButton.interactable = SaveManager.HasSave();
         }
     }
 
-    // Charge la derniere partie sauvegardee.
+    // Charge la derniere partie sauvegardee (SaveManager restaure l'etat).
     public void OnContinueButton()
     {
-        if (!SaveSystem.HasSave()) return;
+        if (!SaveManager.HasSave()) return;
         PlayClick();
-        SaveSystem.LoadRequested = true;
+        if (SaveManager.Instance != null) SaveManager.Instance.ReloadSave();
         TutorialOverlay.ShowRequested = false;
         StartCoroutine(LoadSceneDelayed(gameSceneName));
     }
 
-    // Demarre une nouvelle partie : efface la sauvegarde et affiche le tutoriel.
+    // Nouvelle partie : efface la sauvegarde, remet tout a zero et affiche le tutoriel.
     public void OnNewGameButton()
     {
         PlayClick();
-        SaveSystem.DeleteSave();
-        SaveSystem.LoadRequested = false;
+        if (SaveManager.Instance != null) SaveManager.Instance.StartNewGame();
         TutorialOverlay.ShowRequested = true;
         StartCoroutine(LoadSceneDelayed(gameSceneName));
     }

@@ -215,7 +215,20 @@ public class SaveManager : MonoBehaviour
 
     // ====== Reset (tests) ======
 
-    public void ResetSave()
+    // Existence d'une sauvegarde sur disque (pour griser le bouton "Continuer").
+    public static bool HasSave() => File.Exists(SavePath);
+
+    // Menu "Continuer" : relit le fichier et l'applique au compteur s'il existe deja en scene.
+    public void ReloadSave()
+    {
+        offlineApplied = false;
+        Load();
+        if (loaded != null && DuckCounter.Instance != null)
+            HandleCounterReady(DuckCounter.Instance);
+    }
+
+    // Menu "Nouvelle partie" : efface la sauvegarde et remet tout a zero, SANS recharger de scene.
+    public void StartNewGame()
     {
         try { if (File.Exists(SavePath)) File.Delete(SavePath); }
         catch (Exception e) { Debug.LogWarning($"[SaveManager] Echec de suppression : {e.Message}"); }
@@ -225,13 +238,18 @@ public class SaveManager : MonoBehaviour
         autosaveTimer = 0f;
         cachedCount = 0;
         cachedTotal = 0;
+        offlineApplied = false;
 
         if (BuildingManager.Instance != null) BuildingManager.Instance.ResetAll();
         if (UnlockManager.Instance != null) UnlockManager.Instance.ResetAll();
         if (ClickController.Instance != null) ClickController.Instance.ClickMultiplier = 1;
         if (DuckCounter.Instance != null) DuckCounter.Instance.SetState(0, 0);
+    }
 
-        // Recharge la scene active pour reinitialiser les visuels des batiments.
+    // Reset de test (Ctrl+Shift+R) : comme une nouvelle partie + rechargement de la scene active.
+    public void ResetSave()
+    {
+        StartNewGame();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         Debug.Log("[SaveManager] Sauvegarde reinitialisee (Ctrl+Shift+R).");
     }

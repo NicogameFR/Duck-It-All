@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,23 +9,31 @@ using TMPro;
 // - `long` obligatoire : le score depasse les 2 milliards (overflow int).
 // - duckCount = solde depensable ; totalProduced = cumul historique (ne diminue
 //   jamais) qui sert aux deblocages et a l'objectif des 8 milliards.
-// - Affichage : si la scene ne fournit pas de texte (duckCountText null), le
-//   compteur construit SON PROPRE canvas Screen Space - Overlay. Resultat : il
-//   s'affiche de maniere fiable en build, dans toutes les scenes de jeu, sans
-//   dependre d'une camera ni d'un canvas persistant fragile (fix "invisible en build").
-// - Persistance : delegue a SaveSystem (PlayerPrefs). "Continuer" restaure l'etat.
+// - Evenements statiques : decouplent l'UI et les systemes (SaveManager JSON,
+//   deblocages) du cycle de vie de l'instance. La persistance est geree par
+//   SaveManager (pas ici).
+// - Affichage : normalement via le prefab DuckCounterHUD (canvas Overlay). En
+//   filet de securite, si aucun texte n'est cable (duckCountText null), le
+//   compteur construit son propre canvas Overlay -> reste visible en build.
 public class DuckCounter : MonoBehaviour
 {
     public static DuckCounter Instance { get; private set; }
 
+    // Notifie chaque changement du solde depensable (UI, boutons d'achat).
+    public static event Action<long> OnDuckCountChanged;
+    // Notifie chaque changement du total produit (deblocages, barre de progression).
+    public static event Action<long> OnTotalProducedChanged;
+    // Emis quand l'instance persistante est prete (la sauvegarde s'y abonne pour restaurer l'etat).
+    public static event Action<DuckCounter> OnInstanceReady;
+
     [SerializeField] private TMP_Text duckCountText;
 
-    // Scenes ou le compteur ne doit PAS s'afficher (menu / cinematique).
+    // Scenes ou le compteur de secours ne doit PAS s'afficher (menu / cinematique).
     private static readonly HashSet<string> HiddenScenes = new HashSet<string> { "mainMenu", "Intro" };
 
     private long duckCount = 0;
     private long totalProduced = 0; // total produit (ne diminue jamais) - sert aux deblocages
-    private Canvas hudCanvas;        // canvas construit a la volee (null si la scene fournit le texte)
+    private Canvas hudCanvas;        // canvas de secours construit a la volee (null si la scene fournit le texte)
 
     // Total de canards produits depuis le debut. Depenser n'enleve rien, donc les batiments restent debloques.
     public long TotalProduced => totalProduced;
@@ -39,19 +48,15 @@ public class DuckCounter : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        // Filet de securite : si la scene ne cable aucun texte, on construit un HUD
+        // Overlay autonome -> le compteur reste visible en build, sans dependance camera.
         if (duckCountText == null)
             BuildHud();
-
-        // Restaure la sauvegarde si "Continuer" a ete choisi dans le menu.
-        if (SaveSystem.LoadRequested && SaveSystem.TryLoadDucks(out long c, out long t))
-        {
-            duckCount = c;
-            totalProduced = t;
-        }
 
         SceneManager.sceneLoaded += OnSceneLoaded;
         ApplyVisibility(SceneManager.GetActiveScene().name);
         UpdateUI();
+        OnInstanceReady?.Invoke(this); // SaveManager restaure l'etat ici
     }
 
     private void OnDestroy()
@@ -63,17 +68,7 @@ public class DuckCounter : MonoBehaviour
         }
     }
 
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        // Retour au menu = fin de la session : on libere le singleton pour qu'une
-        // future "Nouvelle partie" / "Continuer" reparte d'un etat propre (recharge disque).
-        if (scene.name == "mainMenu")
-        {
-            Destroy(gameObject);
-            return;
-        }
-        ApplyVisibility(scene.name);
-    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode) => ApplyVisibility(scene.name);
 
     private void ApplyVisibility(string sceneName)
     {
@@ -87,7 +82,8 @@ public class DuckCounter : MonoBehaviour
         duckCount += amount;
         totalProduced += amount;
         UpdateUI();
-        Persist();
+        OnDuckCountChanged?.Invoke(duckCount);
+        OnTotalProducedChanged?.Invoke(totalProduced);
     }
 
     // Renvoie true si la depense a reussi (assez de canards), false sinon.
@@ -98,7 +94,7 @@ public class DuckCounter : MonoBehaviour
 
         duckCount -= amount;
         UpdateUI();
-        Persist();
+        OnDuckCountChanged?.Invoke(duckCount);
         return true;
     }
 
@@ -107,18 +103,24 @@ public class DuckCounter : MonoBehaviour
 
     public long GetCount() => duckCount;
 
-    private void Persist() => SaveSystem.SaveDucks(duckCount, totalProduced);
-
-    private void OnApplicationPause(bool paused) { if (paused) SaveSystem.Flush(); }
-    private void OnApplicationQuit() => SaveSystem.Flush();
+    // Ecrase l'etat sans passer par AddDucks : utilise par la sauvegarde (restauration)
+    // et le reset. Notifie l'UI/les systemes, sans declencher de feedback de gain.
+    public void SetState(long count, long total)
+    {
+        duckCount = Math.Max(0L, count);
+        totalProduced = Math.Max(0L, total);
+        UpdateUI();
+        OnDuckCountChanged?.Invoke(duckCount);
+        OnTotalProducedChanged?.Invoke(totalProduced);
+    }
 
     private void UpdateUI()
     {
         if (duckCountText != null)
-            duckCountText.text = $"Ducks: {duckCount:N0}";
+            duckCountText.text = $"Ducks : {NumberFormatter.Format(duckCount)}";
     }
 
-    // Construit un HUD autonome (canvas Overlay + panneau + texte) en haut a gauche.
+    // Construit un HUD de secours (canvas Overlay + panneau + texte) en haut a gauche.
     private void BuildHud()
     {
         var canvasGo = new GameObject("DuckCounterCanvas",
@@ -134,7 +136,6 @@ public class DuckCounter : MonoBehaviour
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
 
-        // Panneau sombre.
         var panelGo = new GameObject("Panel", typeof(RectTransform));
         var panelRect = (RectTransform)panelGo.transform;
         panelRect.SetParent(canvasGo.transform, false);
@@ -147,7 +148,6 @@ public class DuckCounter : MonoBehaviour
         panelImg.color = new Color(0.1f, 0.08f, 0.05f, 0.85f);
         panelImg.raycastTarget = false;
 
-        // Texte.
         var textGo = new GameObject("DuckCountText", typeof(RectTransform));
         var textRect = (RectTransform)textGo.transform;
         textRect.SetParent(panelRect, false);
