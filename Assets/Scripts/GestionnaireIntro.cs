@@ -20,7 +20,7 @@ public class GestionnaireIntro : MonoBehaviour
     public float tempsLecture = 2.5f;     // Temps de lecture APRÈS que le texte soit écrit
     public float vitesseFondu = 1f;       // Durée d'un fondu (en secondes)
     public float vitesseFrappe = 35f;     // Caractères écrits par seconde (machine à écrire)
-    public string nomDeLaSceneSuivante = "Ferme";
+    public string nomDeLaSceneSuivante = "Maison";
 
     private int indexActuel = 0;
 
