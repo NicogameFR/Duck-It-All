@@ -45,11 +45,9 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        // Echap : retour direct au menu principal.
         if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (isPaused) Resume();
-            else Pause();
-        }
+            GoToMainMenu();
     }
 
     public void Pause()
