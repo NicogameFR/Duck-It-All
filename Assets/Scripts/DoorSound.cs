@@ -26,7 +26,7 @@ public class DoorSound : MonoBehaviour
 
     IEnumerator PlayAndLoad()
     {
-        audioSource.PlayOneShot(doorClip);
+        audioSource.PlayOneShot(doorClip, GameAudio.Door);
         SpawnManager.lastDoor = doorID; // 👈 NEW: remember which door was used
         yield return new WaitForSeconds(doorClip.length);
         SceneManager.LoadScene(sceneName);

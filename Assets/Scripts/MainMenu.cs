@@ -65,7 +65,7 @@ public class MainMenu : MonoBehaviour
     private void PlayClick()
     {
         if (audioSource != null && clickSound != null)
-            audioSource.PlayOneShot(clickSound);
+            audioSource.PlayOneShot(clickSound, GameAudio.UiClick);
     }
 
     private IEnumerator LoadSceneDelayed(string sceneName)

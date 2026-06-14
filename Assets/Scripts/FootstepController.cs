@@ -47,7 +47,7 @@ public class FootstepController : MonoBehaviour
             case "Nest": clip = nestFootstep; break;
         }
         if (clip != null)
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(clip, GameAudio.Footstep);
     }
 
     void OnTriggerEnter2D(Collider2D other)

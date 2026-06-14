@@ -62,7 +62,7 @@ public class Machine : MonoBehaviour
     {
         DuckCounter.Instance.AddDucks(ducksPerClick);
         if (audioSource != null && interactionSound != null)
-            audioSource.PlayOneShot(interactionSound);
+            audioSource.PlayOneShot(interactionSound, GameAudio.MachineInteract);
     }
 
     public bool BuyClickUpgrade()
@@ -73,7 +73,7 @@ public class Machine : MonoBehaviour
             ducksPerClick += clickUpgradeBonus;
             clickUpgradeLevel++;
             if (audioSource != null && clickUpgradeSound != null)
-            audioSource.PlayOneShot(clickUpgradeSound);
+            audioSource.PlayOneShot(clickUpgradeSound, GameAudio.MachineUpgrade);
             return true;
         }
         return false;
@@ -87,7 +87,7 @@ public class Machine : MonoBehaviour
             autoDucksPerSecond += autoUpgradeBonus;
             autoUpgradeLevel++;
             if (audioSource != null && autoUpgradeSound != null)
-            audioSource.PlayOneShot(autoUpgradeSound);
+            audioSource.PlayOneShot(autoUpgradeSound, GameAudio.MachineUpgrade);
             return true;
         }
         return false;

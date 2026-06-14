@@ -127,17 +127,17 @@ public class FeedbackManager : MonoBehaviour
     {
         if (ClickClip == null || Time.unscaledTime < clickSoundCooldown) return;
         clickSoundCooldown = Time.unscaledTime + 0.05f; // anti-spam (E maintenue)
-        audioSource.PlayOneShot(ClickClip, 0.6f);
+        audioSource.PlayOneShot(ClickClip, GameAudio.UiClick);
     }
 
     public void PlayUnlock()
     {
-        if (UnlockClip != null) audioSource.PlayOneShot(UnlockClip);
+        if (UnlockClip != null) audioSource.PlayOneShot(UnlockClip, GameAudio.UiReward);
     }
 
     public void PlayUpgrade()
     {
-        if (UpgradeClip != null) audioSource.PlayOneShot(UpgradeClip);
+        if (UpgradeClip != null) audioSource.PlayOneShot(UpgradeClip, GameAudio.UiReward);
     }
 
     // ====== Texte flottant ======
@@ -300,10 +300,15 @@ public class FeedbackManager : MonoBehaviour
         textRect.offsetMax = new Vector2(-16f, -8f);
 
         popupText = textGo.AddComponent<TextMeshProUGUI>();
-        popupText.fontSize = 28f;
         popupText.fontStyle = FontStyles.Bold;
         popupText.alignment = TextAlignmentOptions.Center;
         popupText.raycastTarget = false;
+        // Auto-dimensionnement : les messages courts restent a ~28, mais les longues
+        // annonces (ex. l'arrivee du voisin) retrecissent pour tenir dans le panneau
+        // au lieu de deborder et de surcharger l'affichage.
+        popupText.enableAutoSizing = true;
+        popupText.fontSizeMax = 28f;
+        popupText.fontSizeMin = 16f;
 
         popupGo.SetActive(false);
     }

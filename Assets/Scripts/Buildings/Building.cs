@@ -141,7 +141,7 @@ public class Building : MonoBehaviour
 
         if (DuckCounter.Instance != null)
             DuckCounter.Instance.AddDucks(amount);
-        PlaySound(produceSound);
+        PlaySound(produceSound, GameAudio.BuildingProduce);
         OnAnyProduced?.Invoke(this, amount);
     }
 
@@ -158,7 +158,7 @@ public class Building : MonoBehaviour
         Save();
         RegisterIdleProduction();   // met a jour la production apres amelioration
         ApplyVisual();
-        PlaySound(wasBuilt ? upgradeSound : unlockSound);
+        PlaySound(wasBuilt ? upgradeSound : unlockSound, GameAudio.BuildingUpgrade);
         OnAnyTierChanged?.Invoke(this, currentTier, !wasBuilt);
         return true;
     }
@@ -178,10 +178,10 @@ public class Building : MonoBehaviour
         }
     }
 
-    private void PlaySound(AudioClip clip)
+    private void PlaySound(AudioClip clip, float volume = 1f)
     {
         if (audioSource != null && clip != null)
-            audioSource.PlayOneShot(clip);
+            audioSource.PlayOneShot(clip, volume);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
