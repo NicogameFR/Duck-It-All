@@ -18,7 +18,7 @@ public class FredDialogue : MonoBehaviour
 
     [Header("Dialogue")]
     [Tooltip("Nom affiche dans la barre de dialogue.")]
-    public string speakerName = "Fred";
+    public string speakerName = "Fredéric le canard";
     [TextArea]
     public string[] lines =
     {
@@ -184,12 +184,12 @@ public class FredDialogue : MonoBehaviour
         barGroup.blocksRaycasts = false;
         barGroup.interactable = false;
 
-        // Nom du locuteur.
-        nameText = CreateText(barRect, "Name", new Vector2(28f, -16f), new Vector2(-28f, -16f),
+        // Nom du locuteur : bande explicite un peu en dessous du haut du panneau
+        // (sinon la boite depasse le bord superieur et le nom flotte trop haut).
+        nameText = CreateText(barRect, "Name", new Vector2(28f, -52f), new Vector2(-28f, -12f),
             new Vector2(0f, 1f), new Vector2(1f, 1f), 30f, TextAlignmentOptions.TopLeft);
         nameText.fontStyle = FontStyles.Bold;
         nameText.color = new Color(1f, 0.82f, 0.35f);
-        ((RectTransform)nameText.transform).sizeDelta = new Vector2(0f, 40f);
 
         // Corps du message.
         bodyText = CreateText(barRect, "Body", new Vector2(28f, 18f), new Vector2(-28f, -56f),
@@ -199,7 +199,7 @@ public class FredDialogue : MonoBehaviour
         // Indicateur "continuer".
         var cont = CreateText(barRect, "Continue", new Vector2(-220f, 12f), new Vector2(-20f, 40f),
             new Vector2(1f, 0f), new Vector2(1f, 0f), 20f, TextAlignmentOptions.BottomRight);
-        cont.text = "E / clic ▶";
+        cont.text = "E / clic pour continuer";
         cont.color = new Color(1f, 1f, 1f, 0.55f);
         ((RectTransform)cont.transform).sizeDelta = new Vector2(200f, 28f);
 
