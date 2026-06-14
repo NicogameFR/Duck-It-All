@@ -6,6 +6,7 @@ public class DoorSound : MonoBehaviour
 {
     public AudioClip doorClip;
     public string sceneName = "Maison";
+    public string doorID = ""; // 👈 NEW: set this in Inspector per door
     private AudioSource audioSource;
     private bool triggered = false;
 
@@ -26,6 +27,7 @@ public class DoorSound : MonoBehaviour
     IEnumerator PlayAndLoad()
     {
         audioSource.PlayOneShot(doorClip);
+        SpawnManager.lastDoor = doorID; // 👈 NEW: remember which door was used
         yield return new WaitForSeconds(doorClip.length);
         SceneManager.LoadScene(sceneName);
     }

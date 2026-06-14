@@ -385,6 +385,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &104493808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 104493809}
+  m_Layer: 0
+  m_Name: SpawnMusee
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &104493809
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 104493808}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.67, y: 9.25, z: -0.022975622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &212736388
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,6 +745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doorClip: {fileID: 8300000, guid: ca382eb0e70412e40b03480ba29bc7a8, type: 3}
   sceneName: "Mus\xE9e"
+  doorID: 
 --- !u!82 &221429594
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10814,6 +10846,37 @@ PolygonCollider2D:
       - {x: -0.13604058, y: -0.84929514}
       - {x: -0.010101005, y: -0.8465769}
   m_UseDelaunayMesh: 0
+--- !u!1 &1011629720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1011629721}
+  m_Layer: 0
+  m_Name: SpawnMaisonFred
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1011629721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011629720}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.26, y: -21.7, z: -0.022975622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1034112843
 GameObject:
   m_ObjectHideFlags: 0
@@ -11243,6 +11306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doorClip: {fileID: 8300000, guid: ca382eb0e70412e40b03480ba29bc7a8, type: 3}
   sceneName: Maison Fred
+  doorID: 
 --- !u!82 &1331472870
 AudioSource:
   m_ObjectHideFlags: 0
@@ -12219,8 +12283,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7111939630863035032, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1583158266}
   m_SourcePrefab: {fileID: 100100000, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
+--- !u!1 &1583158265 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7111939630863035032, guid: 1f44bd413b1717548801a291f1a9c007, type: 3}
+  m_PrefabInstance: {fileID: 1583158264}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1583158266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583158265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0a957ec16836ef40bb1cb9e83c5eaae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnMusee: {fileID: 104493809}
+  spawnMaison: {fileID: 1966752481}
+  spawnMaisonFred: {fileID: 1011629721}
 --- !u!1 &1605511627
 GameObject:
   m_ObjectHideFlags: 0
@@ -12443,6 +12530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doorClip: {fileID: 8300000, guid: ca382eb0e70412e40b03480ba29bc7a8, type: 3}
   sceneName: Maison
+  doorID: 
 --- !u!1001 &1639551602
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50315,6 +50403,37 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1966752480
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1966752481}
+  m_Layer: 0
+  m_Name: SpawnMaison
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1966752481
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1966752480}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.66, y: 4.39, z: -0.022975622}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -50340,3 +50459,6 @@ SceneRoots:
   - {fileID: 1342097478}
   - {fileID: 1670771258}
   - {fileID: 1341932019}
+  - {fileID: 104493809}
+  - {fileID: 1966752481}
+  - {fileID: 1011629721}

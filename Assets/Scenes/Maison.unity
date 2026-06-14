@@ -8142,6 +8142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   doorClip: {fileID: 8300000, guid: ca382eb0e70412e40b03480ba29bc7a8, type: 3}
   sceneName: Ferme
+  doorID: Maison
 --- !u!82 &1202119407
 AudioSource:
   m_ObjectHideFlags: 0
