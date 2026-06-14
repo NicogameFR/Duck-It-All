@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SaloonACanards
   m_EditorClassIdentifier: 
   buildingId: saloon_a_canards
-  displayName: Saloon a canards
+  displayName: Saloon à canards
   type: 1
   unlockThreshold: 200000000
   tiers:

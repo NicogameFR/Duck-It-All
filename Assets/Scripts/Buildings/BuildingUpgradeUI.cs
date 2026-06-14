@@ -49,8 +49,8 @@ public class BuildingUpgradeUI : MonoBehaviour
             long total = DuckCounter.Instance != null ? DuckCounter.Instance.TotalProduced : 0;
             double pct = data.unlockThreshold > 0 ? (double)total / data.unlockThreshold * 100.0 : 100.0;
             if (infoText != null)
-                infoText.text = $"Verrouille - {pct:0}%\nDebloque a {NumberFormatter.Format(data.unlockThreshold)} canards\n({NumberFormatter.Format(total)} produits)";
-            SetButton("Verrouille", false);
+                infoText.text = $"Verrouillé - {pct:0}%\nDébloqué à {NumberFormatter.Format(data.unlockThreshold)} canards\n({NumberFormatter.Format(total)} produits)";
+            SetButton("Verrouillé", false);
             return;
         }
 
@@ -75,7 +75,7 @@ public class BuildingUpgradeUI : MonoBehaviour
         {
             if (infoText != null)
                 infoText.text = $"Production : {NumberFormatter.Format(building.CurrentProduction())} {unit}\n-> {building.NextTierName()}";
-            SetButton($"Ameliorer - {NumberFormatter.Format(cost)}", canAfford);
+            SetButton($"Améliorer - {NumberFormatter.Format(cost)}", canAfford);
         }
     }
 

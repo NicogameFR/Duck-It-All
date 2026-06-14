@@ -31,13 +31,13 @@ public class LootManager : MonoBehaviour
     public static readonly LootDef[] Loots =
     {
         new LootDef { name = "Canard en plastique",        rarity = Rarity.Commun,     productionBonus = 0.05f, weight = 40f },
-        new LootDef { name = "Plume doree",                rarity = Rarity.Commun,     productionBonus = 0.07f, weight = 40f },
+        new LootDef { name = "Plume dorée",                rarity = Rarity.Commun,     productionBonus = 0.07f, weight = 40f },
         new LootDef { name = "Oeuf porte-bonheur",         rarity = Rarity.Commun,     productionBonus = 0.10f, weight = 30f },
-        new LootDef { name = "Eperon de cowboy",           rarity = Rarity.Rare,       productionBonus = 0.18f, weight = 15f },
-        new LootDef { name = "Chapeau du sherif",          rarity = Rarity.Rare,       productionBonus = 0.25f, weight = 12f },
+        new LootDef { name = "Éperon de cowboy",           rarity = Rarity.Rare,       productionBonus = 0.18f, weight = 15f },
+        new LootDef { name = "Chapeau du shérif",          rarity = Rarity.Rare,       productionBonus = 0.25f, weight = 12f },
         new LootDef { name = "Canard de cristal",          rarity = Rarity.Epique,     productionBonus = 0.45f, weight = 5f  },
         new LootDef { name = "Botte en or de James Ducker", rarity = Rarity.Epique,    productionBonus = 0.60f, weight = 4f  },
-        new LootDef { name = "Canard d'Or Legendaire",     rarity = Rarity.Legendaire, productionBonus = 1.50f, weight = 1f  },
+        new LootDef { name = "Canard d'Or Légendaire",     rarity = Rarity.Legendaire, productionBonus = 1.50f, weight = 1f  },
     };
 
     // Couleur par rarete (UI).
@@ -54,14 +54,18 @@ public class LootManager : MonoBehaviour
     {
         Rarity.Commun     => "Commun",
         Rarity.Rare       => "Rare",
-        Rarity.Epique     => "Epique",
-        Rarity.Legendaire => "Legendaire",
+        Rarity.Epique     => "Épique",
+        Rarity.Legendaire => "Légendaire",
         _                 => "",
     };
 
     // Cout d'ouverture : croit geometriquement avec le nombre d'ouvertures.
     private const long BaseCost = 10000;
     private const double CostGrowth = 1.6;
+
+    // Anti-malchance : chaque doublon CONSECUTIF augmente le poids de tirage des
+    // trophees encore manquants de ce facteur (1.0 = +100% de poids par doublon).
+    private const float DuplicatePityFactor = 1.0f;
 
     // Notifie l'UI (musee, box) d'un changement d'etat.
     public static event Action OnLootChanged;
@@ -70,6 +74,7 @@ public class LootManager : MonoBehaviour
 
     private bool[] obtained = new bool[Loots.Length];
     private int openCount;
+    private int duplicateStreak; // doublons consecutifs -> booste la chance des trophees manquants
 
     public int OpenCount => openCount;
     public long OpenCost => ComputeCost(openCount);
@@ -136,25 +141,40 @@ public class LootManager : MonoBehaviour
         lootIndex = RollWeighted();
         bool isNew = !obtained[lootIndex];
         if (isNew)
+        {
             obtained[lootIndex] = true;
+            duplicateStreak = 0;   // nouveau trophee : la chance bonus est consommee
+        }
+        else
+        {
+            duplicateStreak++;     // doublon : on augmente la chance des trophees manquants
+        }
 
         OnBoxOpened?.Invoke(lootIndex, isNew);
         OnLootChanged?.Invoke(); // le cout a change (et eventuellement la collection)
         return isNew ? OpenResult.NewLoot : OpenResult.Duplicate;
     }
 
-    private static int RollWeighted()
+    // Tirage pondere. Les trophees DEJA obtenus gardent leur poids de base ; les trophees
+    // MANQUANTS voient leur poids multiplie par le boost anti-malchance, qui grandit a
+    // chaque doublon consecutif -> plus on accumule de doublons, plus on a de chances de
+    // decrocher un nouveau trophee.
+    private int RollWeighted()
     {
+        float boost = 1f + duplicateStreak * DuplicatePityFactor;
         float total = 0f;
-        for (int i = 0; i < Loots.Length; i++) total += Loots[i].weight;
+        for (int i = 0; i < Loots.Length; i++) total += WeightOf(i, boost);
         float r = UnityEngine.Random.value * total;
         for (int i = 0; i < Loots.Length; i++)
         {
-            r -= Loots[i].weight;
+            r -= WeightOf(i, boost);
             if (r <= 0f) return i;
         }
         return Loots.Length - 1;
     }
+
+    private float WeightOf(int i, float boost)
+        => obtained[i] ? Loots[i].weight : Loots[i].weight * boost;
 
     private static long ComputeCost(int count)
     {
@@ -175,6 +195,7 @@ public class LootManager : MonoBehaviour
     public void RestoreState(int savedOpenCount, int[] savedObtained)
     {
         openCount = Math.Max(0, savedOpenCount);
+        duplicateStreak = 0;
         for (int i = 0; i < obtained.Length; i++)
             obtained[i] = savedObtained != null && i < savedObtained.Length && savedObtained[i] != 0;
         OnLootChanged?.Invoke();
@@ -183,6 +204,7 @@ public class LootManager : MonoBehaviour
     public void ResetAll()
     {
         openCount = 0;
+        duplicateStreak = 0;
         for (int i = 0; i < obtained.Length; i++) obtained[i] = false;
         OnLootChanged?.Invoke();
     }

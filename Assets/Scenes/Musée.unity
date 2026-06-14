@@ -3952,6 +3952,12 @@ MonoBehaviour:
   - {fileID: 1703007682}
   showLockedSlots: 0
   tintByRarity: 0
+  labelHeight: 2.4
+  labelFontSize: 2.4
+  labelWidth: 5
+  maskSize: {x: 2.4, y: 3.2}
+  maskOffset: {x: 0, y: 1}
+  maskOpacity: 0.55
 --- !u!4 &725784168
 Transform:
   m_ObjectHideFlags: 0

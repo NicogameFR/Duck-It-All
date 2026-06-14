@@ -48,7 +48,7 @@ public class DuckCounterUI : MonoBehaviour
         if (perSecondText != null)
         {
             long perSecond = BuildingManager.Instance != null ? BuildingManager.Instance.TotalIdlePerSecond : 0;
-            perSecond = LootManager.ApplyProduction(RandomEventManager.Apply(perSecond)); // evenement + bonus trophees
+            perSecond = NeighborEvent.Apply(LootManager.ApplyProduction(RandomEventManager.Apply(perSecond))); // evenement + trophees + malus voisin
             perSecondText.text = $"{NumberFormatter.Format(perSecond)} c/s";
         }
 
@@ -63,7 +63,7 @@ public class DuckCounterUI : MonoBehaviour
         }
         else
         {
-            if (nextUnlockText != null) nextUnlockText.text = "Tous les batiments sont debloques !";
+            if (nextUnlockText != null) nextUnlockText.text = "Tous les bâtiments sont débloqués !";
             if (nextUnlockFill != null) nextUnlockFill.fillAmount = 1f;
         }
     }

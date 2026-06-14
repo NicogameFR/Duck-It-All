@@ -41,7 +41,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: bd6c8c34fd58243ef5fdcecf170a7412, type: 3}
     - {fileID: 21300000, guid: 8f78dc1caaa61dbc6bb3b5f6fd48a2b1, type: 3}
     - {fileID: 21300000, guid: e92650b7203d4abb442b747200ef83e2, type: 3}
-  - tierName: Mega-poulailler
+  - tierName: Méga-poulailler
     upgradeCost: 12000000
     production: 800000
     frames:

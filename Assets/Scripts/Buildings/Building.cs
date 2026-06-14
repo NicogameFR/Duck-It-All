@@ -137,6 +137,7 @@ public class Building : MonoBehaviour
         if (amount <= 0) return;
         amount = RandomEventManager.Apply(amount);    // evenements aleatoires (bonus/malus temporaires)
         amount = LootManager.ApplyProduction(amount); // bonus permanents des trophees (lootbox)
+        amount = NeighborEvent.Apply(amount);         // malus du voisin moqueur (tant qu'il est la)
 
         if (DuckCounter.Instance != null)
             DuckCounter.Instance.AddDucks(amount);

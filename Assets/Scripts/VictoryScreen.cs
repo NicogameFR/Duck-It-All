@@ -5,9 +5,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using TMPro;
 
-// Ecran de fin : se declenche quand le total produit atteint l'objectif (8 milliards).
-// S'affiche une seule fois (memorise via PlayerPrefs ; "Nouvelle partie" le rearme).
-// Auto-bootstrappe : rien a poser dans les scenes.
+// Ecran de fin : se declenche quand le COMPTEUR AFFICHE (solde de canards) atteint
+// l'objectif des 8 milliards. S'affiche une seule fois (memorise via PlayerPrefs ;
+// "Nouvelle partie" le rearme). Auto-bootstrappe : rien a poser dans les scenes.
 public class VictoryScreen : MonoBehaviour
 {
     public const string SeenKey = "duck_victory_seen";
@@ -25,27 +25,28 @@ public class VictoryScreen : MonoBehaviour
     private void Awake()
     {
         DontDestroyOnLoad(gameObject);
-        DuckCounter.OnTotalProducedChanged += HandleTotal;
+        // On suit le solde AFFICHE par le HUD ("Ducks : ..."), pas le total produit.
+        DuckCounter.OnDuckCountChanged += HandleCount;
     }
 
     private void OnDestroy()
     {
-        DuckCounter.OnTotalProducedChanged -= HandleTotal;
+        DuckCounter.OnDuckCountChanged -= HandleCount;
     }
 
-    private void HandleTotal(long total)
+    private void HandleCount(long count)
     {
         if (built || sessionShown) return;
-        if (total < Goal) return;
+        if (count < Goal) return;
         if (PlayerPrefs.GetInt(SeenKey, 0) == 1) return;
 
         sessionShown = true;
         PlayerPrefs.SetInt(SeenKey, 1);
         PlayerPrefs.Save();
-        Build(total);
+        Build(count);
     }
 
-    private void Build(long total)
+    private void Build(long count)
     {
         built = true;
 
@@ -83,9 +84,9 @@ public class VictoryScreen : MonoBehaviour
 
         string body =
             "<b>8 milliards de canards !</b>\n\n" +
-            "James Ducker regne desormais sur tout le Texas.\n" +
+            "James Ducker règne désormais sur tout le Texas.\n" +
             "La plus grande ferme de canards de l'histoire est la tienne.\n\n" +
-            $"<size=80%>Total produit : {NumberFormatter.Format(total)} canards</size>";
+            $"<size=80%>Canards accumulés : {NumberFormatter.Format(count)}</size>";
         var b = NewText("Body", panel, body, 30f, FontStyles.Normal, TextAlignmentOptions.Center);
         b.anchorMin = Vector2.zero;
         b.anchorMax = Vector2.one;
@@ -93,7 +94,7 @@ public class VictoryScreen : MonoBehaviour
         b.offsetMin = new Vector2(50f, 150f);
         b.offsetMax = new Vector2(-50f, -134f);
 
-        MakeButton(panel, "Continuer a jouer", new Vector2(-180f, 40f), new Color(0.76f, 0.49f, 0.08f), Dismiss);
+        MakeButton(panel, "Continuer à jouer", new Vector2(-180f, 40f), new Color(0.76f, 0.49f, 0.08f), Dismiss);
         MakeButton(panel, "Menu principal", new Vector2(180f, 40f), new Color(0.32f, 0.32f, 0.36f), GoToMenu);
     }
 

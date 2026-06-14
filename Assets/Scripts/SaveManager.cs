@@ -256,6 +256,7 @@ public class SaveManager : MonoBehaviour
         if (DuckCounter.Instance != null) DuckCounter.Instance.SetState(0, 0);
 
         PlayerPrefs.DeleteKey(VictoryScreen.SeenKey); // l'ecran de victoire pourra se redeclencher
+        AmbientActivity.Reset();                      // pas d'animation d'ambiance "bloquee" heritee
     }
 
     // Reset de test (Ctrl+Shift+R) : comme une nouvelle partie + rechargement de la scene active.

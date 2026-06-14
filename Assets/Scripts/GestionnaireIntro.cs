@@ -67,7 +67,8 @@ public class GestionnaireIntro : MonoBehaviour
             indexActuel++;
         }
 
-        // Fin du diaporama -> Chargement du jeu
+        // Fin du diaporama -> simple retour vers la scene suivante (le menu principal).
+        // L'histoire ne touche pas a la partie : ni reset, ni tutoriel.
         SceneManager.LoadScene(nomDeLaSceneSuivante);
     }
 

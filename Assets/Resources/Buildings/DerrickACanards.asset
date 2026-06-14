@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: DerrickACanards
   m_EditorClassIdentifier: 
   buildingId: derrick_a_canards
-  displayName: Derrick a canards
+  displayName: Derrick à canards
   type: 1
   unlockThreshold: 2000000
   tiers:
-  - tierName: Pompe a balancier
+  - tierName: Pompe à balancier
     upgradeCost: 2000000
     production: 10000
     frames:
@@ -33,7 +33,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 0ac950193b58a1a679ddc41e6b2ba4be, type: 3}
     - {fileID: 21300000, guid: d97d77de6a8ab032ad275dc6e85b80f3, type: 3}
     - {fileID: 21300000, guid: 66dac3ab71b840b9cb9d6b8375d4e5b0, type: 3}
-  - tierName: Champ petrolier
+  - tierName: Champ pétrolier
     upgradeCost: 800000000
     production: 3000000
     frames:

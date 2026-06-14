@@ -178,7 +178,7 @@ MonoBehaviour:
   tempsLecture: 2.5
   vitesseFondu: 1
   vitesseFrappe: 35
-  nomDeLaSceneSuivante: Ferme
+  nomDeLaSceneSuivante: mainMenu
 --- !u!4 &126991949
 Transform:
   m_ObjectHideFlags: 0

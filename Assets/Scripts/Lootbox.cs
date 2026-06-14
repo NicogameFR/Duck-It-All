@@ -17,7 +17,6 @@ public class Lootbox : MonoBehaviour
     private TextMeshPro label;
     private Transform player;
 
-    private static readonly Color Gold = new Color(1f, 0.82f, 0.3f);
     private static readonly Color Gray = new Color(0.8f, 0.8f, 0.8f);
 
     private void Awake()
@@ -64,17 +63,17 @@ public class Lootbox : MonoBehaviour
         {
             case LootManager.OpenResult.NotEnough:
                 if (fb != null)
-                    fb.ShowPopup($"Coffre : pas assez de canards (cout : {NumberFormatter.Format(costBefore)})");
+                    fb.ShowPopup($"Coffre : pas assez de canards (coût : {NumberFormatter.Format(costBefore)})");
                 break;
 
             case LootManager.OpenResult.NewLoot:
             {
                 var loot = LootManager.Loots[idx];
-                string msg = $"Nouveau trophee : {loot.name} [{LootManager.RarityName(loot.rarity)}] ! +{Mathf.RoundToInt(loot.productionBonus * 100f)}% production";
+                string msg = $"Nouveau trophée : {loot.name} [{LootManager.RarityName(loot.rarity)}] ! +{Mathf.RoundToInt(loot.productionBonus * 100f)}% production";
                 if (fb != null)
                 {
                     fb.ShowPopup(msg);
-                    fb.SpawnFloatingText("Nouveau trophee !", transform.position + Vector3.up * labelHeight,
+                    fb.SpawnFloatingText("Nouveau trophée !", transform.position + Vector3.up * labelHeight,
                         LootManager.RarityColor(loot.rarity));
                     fb.Shake(0.2f);
                 }
@@ -82,15 +81,11 @@ public class Lootbox : MonoBehaviour
             }
 
             case LootManager.OpenResult.Duplicate:
-            {
-                var loot = LootManager.Loots[idx];
+                // Pas de popup pour les doublons (on allege l'affichage) : juste un
+                // petit texte flottant au-dessus du coffre.
                 if (fb != null)
-                {
-                    fb.ShowPopup($"Doublon : {loot.name} - tu l'as deja dans ton musee.");
                     fb.SpawnFloatingText("Doublon...", transform.position + Vector3.up * labelHeight, Gray);
-                }
                 break;
-            }
         }
 
         RefreshLabel();
@@ -102,7 +97,7 @@ public class Lootbox : MonoBehaviour
         var mgr = LootManager.Instance;
         long cost = mgr != null ? mgr.OpenCost : 0;
         int got = mgr != null ? mgr.ObtainedCount : 0;
-        label.text = $"<b>Coffre a canard</b>\nCout : {NumberFormatter.Format(cost)}  ({got}/{LootManager.Loots.Length})\n<size=75%>clic pour ouvrir</size>";
+        label.text = $"<b>Coffre à canard</b>\nCoût : {NumberFormatter.Format(cost)}  ({got}/{LootManager.Loots.Length})\n<size=75%>clic pour ouvrir</size>";
     }
 
     private void BuildLabel()
@@ -113,13 +108,15 @@ public class Lootbox : MonoBehaviour
 
         label = go.AddComponent<TextMeshPro>();
         label.fontSize = labelFontSize;
+        label.fontStyle = FontStyles.Bold;
         label.alignment = TextAlignmentOptions.Bottom; // le texte "pousse" vers le haut depuis le point d'ancrage
-        label.color = Gold;
+        label.color = Color.white;
         label.enableWordWrapping = false;
         label.rectTransform.sizeDelta = new Vector2(10f, 4f);
         label.rectTransform.pivot = new Vector2(0.5f, 0f); // ancre en bas -> tout le texte est au-dessus du point
+        LabelStyle.ApplyReadability(label); // meme contour + ombre que les labels du musee
         var mr = label.GetComponent<MeshRenderer>();
-        mr.sortingLayerName = "Entities";
+        mr.sortingLayerName = "Default"; // au-dessus des decors
         mr.sortingOrder = 200; // au-dessus des decors
 
         go.SetActive(false); // cache tant que le joueur n'est pas proche

@@ -30,14 +30,14 @@ public class RandomEventManager : MonoBehaviour
     private static readonly FarmEvent[] Catalog =
     {
         new FarmEvent { label = "Pluie bienfaisante : les canards adorent ! (x2)",   multiplier = 2f,   duration = 25f, good = true },
-        new FarmEvent { label = "Ruee vers le canard au saloon ! (x3)",              multiplier = 3f,   duration = 15f, good = true },
+        new FarmEvent { label = "Ruée vers le canard au saloon ! (x3)",              multiplier = 3f,   duration = 15f, good = true },
         new FarmEvent { label = "Les canards sont en pleine forme ! (x1.5)",         multiplier = 1.5f, duration = 30f, good = true },
         new FarmEvent { label = "Festival du canard en ville ! (x2.5)",              multiplier = 2.5f, duration = 20f, good = true },
-        new FarmEvent { label = "Fievre de la plume : ponte en folie ! (x1.8)",      multiplier = 1.8f, duration = 25f, good = true },
+        new FarmEvent { label = "Fièvre de la plume : ponte en folie ! (x1.8)",      multiplier = 1.8f, duration = 25f, good = true },
         new FarmEvent { label = "Soleil radieux sur le Texas (x1.4)",                multiplier = 1.4f, duration = 30f, good = true },
-        new FarmEvent { label = "Tempete de sable texane... (x0.5)",                 multiplier = 0.5f, duration = 18f, good = false },
-        new FarmEvent { label = "Sieste generale des canards... (x0.3)",             multiplier = 0.3f, duration = 15f, good = false },
-        new FarmEvent { label = "Un coyote rode pres de la ferme... (x0.7)",         multiplier = 0.7f, duration = 18f, good = false },
+        new FarmEvent { label = "Tempête de sable texane... (x0.5)",                 multiplier = 0.5f, duration = 18f, good = false },
+        new FarmEvent { label = "Sieste générale des canards... (x0.3)",             multiplier = 0.3f, duration = 15f, good = false },
+        new FarmEvent { label = "Un coyote rôde près de la ferme... (x0.7)",         multiplier = 0.7f, duration = 18f, good = false },
     };
 
     // Intervalles (s).
@@ -124,6 +124,14 @@ public class RandomEventManager : MonoBehaviour
 
     private void StartRandomEvent()
     {
+        // Une autre animation d'ambiance occupe deja l'ecran (ex : canard dore) :
+        // on patiente quelques secondes pour ne pas tout empiler d'un coup.
+        if (!AmbientActivity.CanStart())
+        {
+            timer = UnityEngine.Random.Range(5f, 10f);
+            return;
+        }
+
         var ev = Catalog[UnityEngine.Random.Range(0, Catalog.Length)];
         ProductionMultiplier = ev.multiplier;
         HasActiveEvent = true;
@@ -134,10 +142,11 @@ public class RandomEventManager : MonoBehaviour
 
         if (FeedbackManager.Instance != null)
         {
-            FeedbackManager.Instance.ShowPopup(ev.label);
+            //FeedbackManager.Instance.ShowPopup(ev.label);
             SpawnMapMarker(ev); // fait "apparaitre" l'evenement sur la map, pres d'une machine
         }
         UpdateBanner();
+        AmbientActivity.NotifyStarted();
         OnEventStarted?.Invoke(ev);
     }
 
@@ -150,6 +159,7 @@ public class RandomEventManager : MonoBehaviour
         timer = UnityEngine.Random.Range(BetweenMin, BetweenMax);
 
         if (bannerGroup != null) bannerGroup.alpha = 0f;
+        AmbientActivity.NotifyEnded();
         OnEventEnded?.Invoke();
     }
 

@@ -111,7 +111,7 @@ public class FeedbackManager : MonoBehaviour
 
     private void HandleUnlocked(BuildingData data)
     {
-        ShowPopup($"Nouveau batiment debloque : {data.displayName} !");
+        ShowPopup($"Nouveau bâtiment débloqué : {data.displayName} !");
         Shake(0.2f);
         PlayUnlock();
     }
