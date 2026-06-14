@@ -912,7 +912,7 @@ Transform:
   m_GameObject: {fileID: 221429592}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.67, y: 10.25, z: -0.022975622}
+  m_LocalPosition: {x: -0.716, y: 10.343, z: -0.022975622}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10132,7 +10132,9 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 5.9743276, y: -1.661618}
+    - - {x: 11.6279335, y: -4.0411057}
+      - {x: 11.690392, y: -1.6286483}
+      - {x: 5.9743276, y: -1.661618}
       - {x: 3.9390378, y: -0.48674154}
       - {x: 3.8233283, y: 1.059932}
       - {x: 3.9671443, y: 2.817078}
@@ -10204,7 +10206,7 @@ PolygonCollider2D:
       - {x: 3.9670448, y: -20.905073}
       - {x: 4.084389, y: -4.7313137}
       - {x: 5.33932, y: -4.367484}
-      - {x: 6.2181554, y: -3.844214}
+      - {x: 6.260715, y: -4.163411}
   m_UseDelaunayMesh: 0
 --- !u!4 &528205353
 Transform:
@@ -10258,6 +10260,8 @@ MonoBehaviour:
   respawnMax: 180
   productionMalus: 0.5
   punchRange: 2.5
+  stealDelay: 30
+  stealFraction: 0.5
   voisinSprite: {fileID: 21300000, guid: 427f6ad8dd35c0942a62a6281ea7b6a8, type: 3}
   voisinScale: 1
   sortingLayer: Entities
@@ -10921,8 +10925,8 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 0.18268466, y: -0.8652345}
-      - {x: 0.23399328, y: -0.84463066}
-      - {x: 0.3092953, y: -0.8786239}
+      - {x: 0.23592542, y: -0.8600877}
+      - {x: 0.31605774, y: -0.8631668}
       - {x: 0.38593942, y: -0.86063737}
       - {x: 0.4779527, y: -0.85597306}
       - {x: 0.5599326, y: -0.83996636}
@@ -11589,7 +11593,7 @@ Transform:
   m_GameObject: {fileID: 1331472868}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.26, y: -20.7, z: -0.022975622}
+  m_LocalPosition: {x: 15.276, y: -20.66, z: -0.022975622}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12530,7 +12534,7 @@ Transform:
   m_GameObject: {fileID: 1605511627}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.66, y: 5.39, z: -0.022975622}
+  m_LocalPosition: {x: 3.59, y: 5.55, z: -0.022975622}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50740,8 +50744,11 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 221429598}
   - {fileID: 418709118}
+  - {fileID: 1331472873}
+  - {fileID: 996758545}
+  - {fileID: 1605511631}
+  - {fileID: 221429598}
   - {fileID: 528205353}
   - {fileID: 212736390}
   - {fileID: 44446818}
@@ -50753,10 +50760,7 @@ SceneRoots:
   - {fileID: 1045306317}
   - {fileID: 1150579017}
   - {fileID: 1225286750}
-  - {fileID: 1331472873}
   - {fileID: 1441065385}
-  - {fileID: 1605511631}
-  - {fileID: 996758545}
   - {fileID: 1583158264}
   - {fileID: 1342097478}
   - {fileID: 1670771258}
